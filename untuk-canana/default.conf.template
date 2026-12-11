@@ -1,0 +1,19 @@
+server {
+    listen       ${PORT};
+    server_name  _;
+
+    root   /usr/share/nginx/html;
+    index  index.html;
+
+    # audio besar perlu dikirim utuh + bisa di-seek
+    client_max_body_size 32m;
+    sendfile on;
+
+    location / {
+        add_header Cache-Control "public, max-age=600";
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+}

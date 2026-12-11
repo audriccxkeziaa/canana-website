@@ -1,0 +1,5 @@
+﻿keepyousafe.mp3 SUDAH TERPASANG (Keep You Safe - Yahya, 4 menit 21 detik).
+Film 15 foto otomatis menyesuaikan panjang lagu ini.
+
+Mau ganti lagu? Taruh mp3 baru di sini, lalu ubah di js/config.js:
+  const SONG_FILE = "lagu/namafile.mp3";

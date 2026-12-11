@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FOR CANANA — EXPERIMENT 626</title>
+<meta name="description" content="Halaman kejutan buat Canana.">
+<meta name="theme-color" content="#050b16">
+<link rel="icon" href="aset/stitch-sit.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="grid"></div>
+<div id="scan"></div>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud">
+  <button class="hbtn" id="backBtn">◀ BACK</button>
+  <div class="hud-mid" id="hudStage">EXPERIMENT 626</div>
+  <div class="hud-right">
+    <div class="lives" id="lives"></div>
+    <div class="score">XP <span id="score">0</span></div>
+  </div>
+</div>
+
+<!-- ======================= 1. LAYAR KUNCI ======================= -->
+<section class="screen on" id="sLock">
+  <div class="sk-wrap bob"><img class="sk lg" id="lockSticker" src="aset/stitch-plead.png" alt=""></div>
+  <div class="panel glow">
+    <div class="chip" id="lockBadge"></div>
+    <h1 class="arcade-ttl" id="lockTitle"></h1>
+    <p class="sub" id="lockSub"></p>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="lockmsg" id="lockMsg"></div>
+    <div class="pad" id="pad"></div>
+    <div class="hintline" id="hintLine"></div>
+  </div>
+</section>
+
+<!-- ======================= 2. LEVEL SELECT ======================= -->
+<section class="screen" id="sHub">
+  <div class="sk-wrap bob"><img class="sk md" src="aset/stitch-wave.png" alt=""></div>
+  <div class="chip" id="hubBadge"></div>
+  <h1 class="arcade-ttl big" id="hubTitle"></h1>
+  <p class="sub" id="hubSub"></p>
+
+  <div class="statbar">
+    <div class="counter" id="counter"></div>
+    <div class="xpwrap"><div class="xplabel"><span id="xpName"></span><span id="xpVal"></span></div>
+      <div class="xpbar"><div class="xpfill" id="xpFill"></div></div></div>
+    <p class="sinceline" id="sinceLine"></p>
+  </div>
+
+  <p class="selecttxt">— PILIH LEVEL —</p>
+  <div class="menu">
+    <div class="lvl c1" data-go="cinema">
+      <div class="lvl-tag">LEVEL 01</div>
+      <img class="lvl-sk" src="aset/stitch-jump.png" alt="">
+      <h3>MEMORY CINEMA</h3>
+      <p>Tekan play. Satu film pendek tentang kita.</p>
+      <div class="lvl-foot"><span class="stars">★★★</span><span class="play">▶ PLAY</span></div>
+    </div>
+    <div class="lvl c2" data-go="reasons">
+      <div class="lvl-tag">LEVEL 02</div>
+      <img class="lvl-sk" src="aset/stitch-thumbsup.png" alt="">
+      <h3>ACHIEVEMENTS</h3>
+      <p>Semua alasan kenapa kamu susah dilupain.</p>
+      <div class="lvl-foot"><span class="stars">★★★</span><span class="play">▶ PLAY</span></div>
+    </div>
+    <div class="lvl c3" data-go="forgive">
+      <div class="lvl-tag">FINAL</div>
+      <img class="lvl-sk" src="aset/stitch-sorry.png" alt="">
+      <h3>THE ENVELOPE</h3>
+      <p>Ada satu pertanyaan yang harus aku tanya.</p>
+      <div class="lvl-foot"><span class="stars boss">BOSS</span><span class="play">▶ PLAY</span></div>
+    </div>
+  </div>
+  <p class="tiny" id="rainTrigger">tap di sini buat hujan hati 💗</p>
+</section>
+
+<!-- ======================= 3. MEMORY CINEMA ======================= -->
+<section class="screen" id="sCinema">
+  <div class="flixtop">
+    <div class="wordmark">CANANA<small>EXPERIMENT 626 ORIGINALS</small></div>
+    <div class="profile"><span>PLAYER</span><img class="ava" src="aset/stitch-sit.png" alt=""></div>
+  </div>
+  <div class="hero">
+    <div class="herocard">
+      <img class="heroSk" src="aset/stitch-jump.png" alt="">
+      <div class="heroin">
+        <div class="brow"><span class="grn">NEW</span><span class="bdg">1 EPISODE</span><span class="bdg">HD</span><span class="bdg" id="heroLen">—</span></div>
+        <h2 id="heroTitle"></h2>
+        <div class="brow"><span class="grn">100% MATCH</span><span class="bdg" id="heroSince"></span><span class="bdg">RATED C FOR CANANA</span></div>
+        <p id="heroDesc"></p>
+        <div class="hact">
+          <button class="btn white big-play" id="btnPlay">▶ PUTAR FILMNYA</button>
+          <button class="btn ghost" id="btnSkipCinema">◀ Balik ke menu</button>
+        </div>
+        <p class="audiohint" id="audioHint"></p>
+      </div>
+    </div>
+  </div>
+  <div class="row"><h3 id="row1Title"></h3><div class="rel" id="rel1"></div>
+    <div class="arrows"><button data-rel="rel1" data-dir="-1">‹</button><button data-rel="rel1" data-dir="1">›</button></div></div>
+</section>
+
+<!-- ======================= 4. ACHIEVEMENTS ======================= -->
+<section class="screen" id="sReasons">
+  <div class="sk-wrap bob"><img class="sk md" id="reasonSticker" src="aset/stitch-thumbsup.png" alt=""></div>
+  <div class="chip">🏆 ACHIEVEMENTS UNLOCKED</div>
+  <h1 class="arcade-ttl" id="reasonTitle"></h1>
+  <p class="sub" id="reasonSub"></p>
+  <div class="xpwrap slim"><div class="xplabel"><span>PROGRESS</span><span id="reasonProg"></span></div>
+    <div class="xpbar"><div class="xpfill" id="reasonFill"></div></div></div>
+  <div class="rwrap" id="reasonList"></div>
+  <button class="btn pink" id="btnReason">BUKA SATU LAGI 💗</button>
+  <button class="btn sm ghost2" id="btnAllReasons">buka semuanya</button>
+</section>
+
+<!-- ======================= 5. ENVELOPE + BUBU DUDU ======================= -->
+<section class="screen" id="sForgive">
+  <div class="chip">⚠️ FINAL STAGE</div>
+  <h1 class="arcade-ttl" id="envTitle"></h1>
+  <p class="sub" id="envSub"></p>
+
+  <!-- Bubu & Dudu: guling-guling masuk, berhenti, terus ciuman -->
+  <div class="bdstage">
+    <div class="bd-floor"></div>
+    <img class="bd bd-roll" src="aset/bubu-roll.png" alt="">
+    <img class="bd bd-kiss" src="aset/bubu-kiss.png" alt="">
+    <div class="bd-hearts">
+      <span>💗</span><span>💕</span><span>❤️</span><span>💗</span><span>💞</span>
+    </div>
+  </div>
+  <p class="bd-cap" id="bdCap"></p>
+
+  <div class="envwrap" id="openEnv" role="button" tabindex="0" aria-label="Buka amplop">
+    <div class="env">
+      <svg viewBox="0 0 400 275" style="width:100%;height:100%">
+        <rect x="6" y="40" width="388" height="228" rx="20" fill="#fff6ea"/>
+        <path d="M6 262 L160 150 L6 150Z" fill="#ffd9e4" opacity=".75"/>
+        <path d="M394 262 L240 150 L394 150Z" fill="#ffd9e4" opacity=".75"/>
+        <path d="M6 268 L200 130 L394 268Z" fill="#ffd0e0"/>
+        <path d="M6 48Q6 40 16 40 L384 40Q394 40 394 48 L200 185Z" fill="#bfe6ff" stroke="#6fbfea" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="seal">💙</div>
+  </div>
+  <p class="tap"><span>👆</span> TEKAN AMPLOPNYA</p>
+</section>
+
+<!-- ======================= 6. BOSS: THE QUESTION ======================= -->
+<section class="screen" id="sAsk">
+  <div class="bossbar"><span id="bossName"></span><div class="bosshp"><div id="bossFill"></div></div></div>
+  <div class="askbox">
+    <div class="sk-wrap bob"><img class="sk md" id="askSticker" src="aset/stitch-sorry.png" alt=""></div>
+    <div class="chip">🥺 THE ACTUAL QUESTION</div>
+    <h2 class="ask" id="askText"></h2>
+    <p class="sub" id="askSub"></p>
+    <div class="choices" id="choices">
+      <button class="btn pink" id="btnYes"></button>
+      <button class="btn no" id="btnNo"></button>
+    </div>
+    <p class="tease" id="tease"></p>
+  </div>
+</section>
+
+<!-- ======================= 7. TRUE ENDING ======================= -->
+<section class="screen" id="sNote">
+  <div class="chip win" id="winChip"></div>
+  <h1 class="arcade-ttl win-ttl" id="yesTitle"></h1>
+  <div class="endrow">
+    <img class="sk md wiggle" src="aset/stitch-laugh.png" alt="">
+    <div class="hugwrap"><img class="bd-end" src="aset/bubu-hug.png" alt="">
+      <div class="bd-hearts end"><span>💗</span><span>💕</span><span>❤️</span></div></div>
+  </div>
+  <div class="notecard"><div id="typed"></div><div class="sign" id="signNote"></div></div>
+  <div class="closer" id="closerBox" style="display:none">
+    <h4 id="closerTitle"></h4><div id="closerText"></div>
+    <div id="closerSign"></div>
+  </div>
+  <button class="btn sm" id="btnNoteBack" style="margin-top:26px;display:none">◀ balik ke menu</button>
+</section>
+
+<!-- ======================= OVERLAY ======================= -->
+<div id="intro"><div class="introL">C</div></div>
+<div id="roamer"><img src="aset/stitch-walk.png" alt=""></div>
+<div id="toast"></div>
+<button id="music" title="Musik">🎵</button>
+<canvas id="conf"></canvas>
+<audio id="song" preload="auto"></audio>
+<div id="player"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

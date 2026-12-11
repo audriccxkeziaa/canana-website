@@ -1,0 +1,6 @@
+# hanya folder untuk-canana yang dipakai build; sisanya (aset mentah) tidak ikut
+.git
+bubu*.jpeg
+stitch*.jpeg
+*.mp3
+!untuk-canana/**
