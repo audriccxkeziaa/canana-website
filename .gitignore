@@ -1,3 +1,8 @@
 # Foto asli dari HP. Yang dipakai website adalah versi hasil perkecil
 # di untuk-canana/foto/ , jadi yang asli nggak perlu ikut ke GitHub.
 ak*.jpeg
+
+# Lagu lain yang kebetulan ada di folder ini tapi bukan bagian website.
+# Lagu website ada di untuk-canana/lagu/ .
+/Hannah Montana - Rex Orange County.mp3
+/Hong Kong (feat. 王菲季候風) - The Weeknd.mp3

@@ -368,78 +368,88 @@ env.addEventListener('click',openEnv);
 env.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEnv(); } });
 
 /* ==========================================================================
-   FINAL BOSS — tombol NO: SELALU kelihatan, SELALU di dalam layar,
-   tapi nggak akan pernah bisa dipencet.
+   FINAL BOSS — tombol NO cuma lari-larian DI DALAM kotak pertanyaan
+   (arena = .choices, yang pakai overflow:hidden), jadi mustahil keluar
+   dari kotak dan mustahil kepencet.
    ========================================================================== */
-const btnNo=$('btnNo'), btnYes=$('btnYes'), tease=$('tease');
+const btnNo=$('btnNo'), btnYes=$('btnYes'), tease=$('tease'), arena=$('choices');
 let runs=0, yesScale=1, lastRun=0, noReady=false;
 
-function noSize(){ return { w:btnNo.offsetWidth||140, h:btnNo.offsetHeight||54 }; }
+/* batas gerak, dihitung relatif terhadap arena */
 function bounds(){
-  const {w,h}=noSize();
-  const hud=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hud'))||60;
-  const m=12;
-  return { minX:m, maxX:Math.max(m,innerWidth-w-m), minY:hud+m, maxY:Math.max(hud+m,innerHeight-h-m), w:w, h:h };
+  const w=btnNo.offsetWidth||120, h=btnNo.offsetHeight||46, m=8;
+  return { w:w, h:h, m:m,
+           maxX:Math.max(m, arena.clientWidth - w - m),
+           maxY:Math.max(m, arena.clientHeight - h - m) };
 }
-/* taruh tombol, dijamin utuh di dalam layar */
-function placeNo(nx,ny){
+/* posisi tombol YES, dalam koordinat arena */
+function yesLocal(){
+  const z=arena.getBoundingClientRect(), r=btnYes.getBoundingClientRect();
+  return { left:r.left-z.left, top:r.top-z.top, right:r.right-z.left, bottom:r.bottom-z.top };
+}
+function placeNo(x,y){
   const b=bounds();
-  nx=clamp(nx,b.minX,b.maxX);
-  ny=clamp(ny,b.minY,b.maxY);
-  const ry=btnYes.getBoundingClientRect();
-  if(nx<ry.right+16 && nx+b.w>ry.left-16 && ny<ry.bottom+16 && ny+b.h>ry.top-16){
-    ny=(ry.top>innerHeight/2)?b.minY:b.maxY;          /* jangan nutupin YES */
-    ny=clamp(ny,b.minY,b.maxY);
-  }
-  btnNo.style.left=nx+'px'; btnNo.style.top=ny+'px';
+  btnNo.style.left=clamp(x,b.m,b.maxX)+'px';
+  btnNo.style.top =clamp(y,b.m,b.maxY)+'px';
 }
-/* posisi awal: di sebelah kanan tombol YES */
+/* posisi awal: pojok kanan atas arena */
 function initNo(){
-  const ry=btnYes.getBoundingClientRect(), b=bounds();
+  const b=bounds();
   noReady=true;
-  placeNo(clamp(ry.right+20,b.minX,b.maxX), clamp(ry.top,b.minY,b.maxY));
+  placeNo(b.maxX,b.m);
   btnNo.style.transform='none';
 }
 function parkNo(){ noReady=false; }
-/* penjaga: setiap saat pastikan tombol masih utuh di layar */
+/* penjaga: pastikan tombol tetap utuh di dalam arena */
 function keepNoVisible(){
   if(current!=='sAsk'||!noReady) return;
-  const r=btnNo.getBoundingClientRect();
   const b=bounds();
-  if(r.left<b.minX-1||r.left>b.maxX+1||r.top<b.minY-1||r.top>b.maxY+1||r.width===0){
-    placeNo(clamp(r.left,b.minX,b.maxX),clamp(r.top,b.minY,b.maxY));
-  }
+  const x=btnNo.offsetLeft, y=btnNo.offsetTop;
+  if(x<b.m-1||x>b.maxX+1||y<b.m-1||y>b.maxY+1) placeNo(x,y);
 }
 setInterval(keepNoVisible,350);
-['resize','orientationchange','scroll'].forEach(ev=>addEventListener(ev,keepNoVisible,{passive:true}));
+['resize','orientationchange'].forEach(ev=>addEventListener(ev,keepNoVisible,{passive:true}));
 
+/* cari titik terjauh dari kursor yang masih di dalam arena dan nggak nutupin YES */
 function flee(px,py){
   if(current!=='sAsk') return;
-  const now=Date.now(); if(now-lastRun<70) return; lastRun=now;
+  const now=Date.now(); if(now-lastRun<60) return; lastRun=now;
   if(!noReady) initNo();
-  const b=bounds();
-  const r=btnNo.getBoundingClientRect();
-  const cx=r.left+b.w/2, cy=r.top+b.h/2;
-  let dx=cx-px, dy=cy-py, len=Math.hypot(dx,dy);
-  if(len<1){ const a=Math.random()*6.283; dx=Math.cos(a); dy=Math.sin(a); len=1; }
-  const jump=180+Math.random()*150;
-  const ang=Math.atan2(dy/len,dx/len)+(Math.random()-.5)*1.1;
-  let nx=cx+Math.cos(ang)*jump-b.w/2, ny=cy+Math.sin(ang)*jump-b.h/2;
-  /* kalau arah larinya nabrak pinggir, pantulkan ke arah sebaliknya */
-  if(nx<b.minX||nx>b.maxX) nx=cx-Math.cos(ang)*jump-b.w/2;
-  if(ny<b.minY||ny>b.maxY) ny=cy-Math.sin(ang)*jump-b.h/2;
-  placeNo(nx,ny);
-  btnNo.style.transform='rotate('+(Math.random()*22-11)+'deg) scale('+(0.88+Math.random()*0.1)+')';
+
+  const b=bounds(), z=arena.getBoundingClientRect(), y=yesLocal();
+  const plx=px-z.left, ply=py-z.top;           /* kursor dalam koordinat arena */
+  const curX=btnNo.offsetLeft, curY=btnNo.offsetTop;
+  const minMove=Math.max(40,Math.min(b.maxX-b.m,b.maxY-b.m)*0.35);
+
+  const cands=[];
+  for(let i=0;i<80;i++){
+    const nx=b.m+Math.random()*(b.maxX-b.m);
+    const ny=b.m+Math.random()*(b.maxY-b.m);
+    cands.push({
+      nx:nx, ny:ny,
+      far:Math.hypot(nx+b.w/2-plx, ny+b.h/2-ply),
+      moved:Math.hypot(nx-curX,ny-curY),
+      onYes:(nx<y.right+6 && nx+b.w>y.left-6 && ny<y.bottom+6 && ny+b.h>y.top-6)
+    });
+  }
+  let ok=cands.filter(c=>!c.onYes && c.moved>minMove);
+  if(!ok.length) ok=cands.filter(c=>!c.onYes);
+  if(!ok.length) ok=cands;
+  ok.sort((a,c)=>c.far-a.far);
+  const pick=ok[Math.floor(Math.random()*Math.min(6,ok.length))];
+  placeNo(pick.nx,pick.ny);
+  btnNo.style.transform='rotate('+(Math.random()*20-10)+'deg) scale('+(0.9+Math.random()*0.08)+')';
+
   runs++;
   tease.textContent=TEASES[(runs-1)%TEASES.length];
   $('bossFill').style.width=Math.max(8,100-runs*5)+'%';
   if(runs%3===0) chirp();
   if(runs===6) setSticker($('askSticker'),STIKER.askBeg);
-  if(runs===12) toast('😤','TOMBOL NO: LEVEL 2','Dia makin lincah. Tapi dia nggak akan hilang.');
+  if(runs===12) toast('😤','TOMBOL NO: LEVEL 2','Dia makin lincah. Tapi dia nggak akan keluar kotak.');
   if(runs%4===0){
-    yesScale=Math.min(1.35,yesScale+.055);
-    btnYes.style.transform='scale('+yesScale+')';
-    btnYes.style.filter='drop-shadow(0 0 '+(8+runs)+'px rgba(255,127,174,.7))';
+    yesScale=Math.min(1.16,yesScale+.03);
+    btnYes.style.transform='translate(-50%,-50%) scale('+yesScale+')';
+    btnYes.style.filter='drop-shadow(0 0 '+Math.min(26,8+runs)+'px rgba(255,127,174,.75))';
   }
 }
 /* laptop: kabur begitu kursor mendekat */
@@ -447,7 +457,7 @@ addEventListener('pointermove',e=>{
   if(current!=='sAsk'||e.pointerType==='touch') return;
   const r=btnNo.getBoundingClientRect();
   const d=Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2));
-  if(d<Math.max(r.width,r.height)/2+105) flee(e.clientX,e.clientY);
+  if(d<Math.max(r.width,r.height)/2+80) flee(e.clientX,e.clientY);
 },{passive:true});
 /* HP & semua cara pencet: ditolak, tombolnya melompat */
 ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','click','focus','keydown','contextmenu'].forEach(ev=>{

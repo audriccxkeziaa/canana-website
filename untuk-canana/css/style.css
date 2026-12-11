@@ -382,13 +382,22 @@ h1,h2,h3{margin:0;line-height:1.15}
 .ask{font-family:'Press Start 2P',monospace;font-size:clamp(12.5px,3.4vw,21px);line-height:1.9;color:#fff;margin:14px 0 4px;
   text-shadow:0 0 14px rgba(88,226,255,.5),3px 3px 0 var(--blue-d)}
 .ask em{font-style:normal;color:var(--pink);text-shadow:0 0 14px rgba(255,127,174,.6),3px 3px 0 #a8356a}
-.choices{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:24px;flex-wrap:wrap;min-height:70px}
-#btnYes{transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,filter .3s}
-/* tombol NO: selalu kelihatan, selalu di dalam layar, tapi nggak bisa dipencet */
-#btnNo{position:fixed;z-index:300;margin:0;opacity:1!important;visibility:visible!important;pointer-events:auto;
-  background:linear-gradient(170deg,#9fb6c6,#63808f);box-shadow:0 7px 0 #45606e,0 14px 26px rgba(0,0,0,.5);
-  transition:left .19s cubic-bezier(.25,1.2,.4,1),top .19s cubic-bezier(.25,1.2,.4,1),transform .22s}
-#noGhost{width:140px;height:54px}
+/* ARENA: tombol NO cuma boleh lari-larian di dalam kotak ini.
+   overflow:hidden bikin tombolnya mustahil keluar dari kotak. */
+.choices{position:relative;display:block;width:100%;margin-top:22px;overflow:hidden;
+  min-height:clamp(240px,58vw,280px);
+  border:2px dashed rgba(120,200,255,.2);border-radius:18px;
+  background:rgba(6,16,34,.4);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+/* YES diam di tengah arena */
+#btnYes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  max-width:calc(100% - 30px);
+  transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,filter .3s}
+/* NO selalu kelihatan di dalam arena, tapi nggak akan pernah kepencet */
+#btnNo{position:absolute;left:10px;top:10px;z-index:5;margin:0;padding:13px 17px;
+  opacity:1!important;visibility:visible!important;
+  background:linear-gradient(170deg,#9fb6c6,#63808f);box-shadow:0 6px 0 #45606e,0 10px 20px rgba(0,0,0,.5);
+  transition:left .18s cubic-bezier(.25,1.2,.4,1),top .18s cubic-bezier(.25,1.2,.4,1),transform .2s}
+#btnNo:active{transform:none}
 .tease{font-family:'Caveat',cursive;font-size:clamp(17px,4.4vw,23px);color:var(--cyan);min-height:36px;margin-top:14px;font-weight:600}
 
 /* ===================== ENDING ===================== */

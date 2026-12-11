@@ -20,8 +20,8 @@ const SONG_FILE  = "lagu/keepyousafe.mp3";
 const SONG_TITLE = "Keep You Safe — Yahya";
 
 /* ---------------------------------------------------------------------------
-   3. FOTO FILM — 25 foto, urut ak1 sampai ak25.
-      Filenya ada di folder foto/ (ak1.jpg ... ak25.jpg).
+   3. FOTO FILM — 26 foto, urut ak1 sampai ak26.
+      Filenya ada di folder foto/ (ak1.jpg ... ak26.jpg).
       Urutan daftar di bawah = urutan munculnya di film.
       Judul & caption boleh kamu ganti semua. Yang penting jangan ubah
       bagian photo:"foto/akX.jpg" kecuali kamu mau menukar urutan fotonya.
@@ -40,18 +40,19 @@ const MEMORIES = [
   { photo:"foto/ak11.jpg", title:"KAMU NGANTUK",        caption:"Suaramu pelan, dan aku nurut apa aja." },
   { photo:"foto/ak12.jpg", title:"KITA BERDUA",         caption:"Nggak butuh orang lain." },
   { photo:"foto/ak13.jpg", title:"KAMU LAGI CANTIK",    caption:"Padahal kamu bilang fotonya jelek." },
-  { photo:"foto/ak14.jpg", title:"HAL KECIL",           caption:"Yang ternyata paling susah dilupain." },
-  { photo:"foto/ak15.jpg", title:"RUMAH",               caption:"Bukan tempat. Kamu." },
-  { photo:"foto/ak16.jpg", title:"KITA KETAWA LAGI",    caption:"Nggak ada alasan, dan itu yang bikin enak." },
-  { photo:"foto/ak17.jpg", title:"HARI YANG BERAT",     caption:"Kamu tetap di sini. Itu cukup." },
-  { photo:"foto/ak18.jpg", title:"KAMU MARAH",          caption:"Dan aku tetap nggak mau pergi." },
-  { photo:"foto/ak19.jpg", title:"AKU YANG SALAH",      caption:"Aku tahu. Aku nggak nyari pembenaran." },
-  { photo:"foto/ak20.jpg", title:"BAIKAN LAGI",         caption:"Kita selalu nemu jalan pulang." },
-  { photo:"foto/ak21.jpg", title:"KAMU MASIH DI SINI",  caption:"Dan itu hal paling aku syukuri." },
-  { photo:"foto/ak22.jpg", title:"SEMUA YANG KITA LEWATIN", caption:"Nggak ada yang mau aku tukar." },
-  { photo:"foto/ak23.jpg", title:"SEKARANG",            caption:"Aku lagi minta maaf, lewat ini." },
-  { photo:"foto/ak24.jpg", title:"KAMU DAN AKU",        caption:"Masih mau, kan?" },
-  { photo:"foto/ak25.jpg", title:"SETERUSNYA",          caption:"Masih banyak bingkai kosong buat kita." }
+  { photo:"foto/ak14.jpg", title:"MASKERAN BARENG",     caption:"Muka kita jelek bareng-bareng. Dan aku suka." },
+  { photo:"foto/ak15.jpg", title:"HAL KECIL",           caption:"Yang ternyata paling susah dilupain." },
+  { photo:"foto/ak16.jpg", title:"RUMAH",               caption:"Bukan tempat. Kamu." },
+  { photo:"foto/ak17.jpg", title:"KITA KETAWA LAGI",    caption:"Nggak ada alasan, dan itu yang bikin enak." },
+  { photo:"foto/ak18.jpg", title:"HARI YANG BERAT",     caption:"Kamu tetap di sini. Itu cukup." },
+  { photo:"foto/ak19.jpg", title:"KAMU MARAH",          caption:"Dan aku tetap nggak mau pergi." },
+  { photo:"foto/ak20.jpg", title:"AKU YANG SALAH",      caption:"Aku tahu. Aku nggak nyari pembenaran." },
+  { photo:"foto/ak21.jpg", title:"BAIKAN LAGI",         caption:"Kita selalu nemu jalan pulang." },
+  { photo:"foto/ak22.jpg", title:"KAMU MASIH DI SINI",  caption:"Dan itu hal paling aku syukuri." },
+  { photo:"foto/ak23.jpg", title:"SEMUA YANG KITA LEWATIN", caption:"Nggak ada yang mau aku tukar." },
+  { photo:"foto/ak24.jpg", title:"SEKARANG",            caption:"Aku lagi minta maaf, lewat ini." },
+  { photo:"foto/ak25.jpg", title:"KAMU DAN AKU",        caption:"Masih mau, kan?" },
+  { photo:"foto/ak26.jpg", title:"SETERUSNYA",          caption:"Masih banyak bingkai kosong buat kita." }
 ];
 
 /* ---------------------------------------------------------------------------
@@ -193,7 +194,7 @@ const TEKS = {
 
   bossName   : "FINAL BOSS — THE QUESTION",
   askText    : "Kamu mau maafin aku, <em>Canana</em>?",
-  askSub     : "Santai aja. Dua tombolnya ada kok, nggak ada yang hilang.<br>(cuma yang satu agak pemalu)",
+  askSub     : "Santai aja. Dua tombolnya ada di kotak bawah ini, nggak ada yang hilang.<br>(cuma yang satu lari-larian di dalam kotak)",
   yesLabel   : "YES, AKU MAAFIN 💗",
   noLabel    : "NO",
 

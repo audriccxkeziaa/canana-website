@@ -7,7 +7,7 @@ discan pakai kamera HP.
 
 ## ⚠️ SEBELUM MULAI — WAJIB
 
-25 foto sudah terpasang di folder `foto/` (`ak1.jpg` … `ak25.jpg`).
+26 foto sudah terpasang di folder `foto/` (`ak1.jpg` … `ak26.jpg`).
 Kalau belum, filmnya jalan tapi isinya kotak kosong.
 
 Cek dulu di laptop:

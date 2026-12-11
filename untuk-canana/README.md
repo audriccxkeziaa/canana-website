@@ -1,7 +1,7 @@
 # FOR CANANA 💙 — tema GAME + Stitch
 
 Website satu halaman berbentuk game retro: 3 level, boss fight, XP,
-achievement, dan satu "film" berisi 25 foto yang jalan barengan lagu.
+achievement, dan satu "film" berisi 26 foto yang jalan barengan lagu.
 Stiker Stitch dan Bubu-Dudu-nya dipotong dari gambar yang kamu kirim.
 
 ---
@@ -15,7 +15,7 @@ dengan kalimat kamu sendiri — itu yang muncul setelah dia pencet **YES**.
 Simpan (Ctrl+S) → refresh browser (Ctrl+Shift+R). Selesai.
 
 > Semua sudah terpasang:
-> - **25 foto** di `foto/` (`ak1.jpg` … `ak25.jpg`), urut 1 → 25
+> - **26 foto** di `foto/` (`ak1.jpg` … `ak26.jpg`), urut 1 → 26
 > - **Lagu** `lagu/keepyousafe.mp3` (4 menit 21 detik)
 > - **Stiker** Stitch & Bubu Dudu di `aset/`
 
@@ -45,7 +45,7 @@ di mode `file://`.
 |---|---|
 | **STAGE 00** | Layar kunci arcade. Kode: `2606`. Salah → Stitch marah & gemetar. Benar → Stitch lompat kegirangan. |
 | **LEVEL SELECT** | 3 kartu level, penghitung detik sejak jadian, bar LOVE LEVEL. |
-| **LEVEL 01 — MEMORY CINEMA** | Ala Netflix versi game. Tekan PUTAR FILMNYA → 25 foto jalan sendiri kayak video, **ganti fotonya disetir langsung sama lagunya**. |
+| **LEVEL 01 — MEMORY CINEMA** | Ala Netflix versi game. Tekan PUTAR FILMNYA → 26 foto jalan sendiri kayak video, **ganti fotonya disetir langsung sama lagunya**. |
 | **LEVEL 02 — ACHIEVEMENTS** | Alasan dibuka satu per satu + XP + notif achievement. |
 | **FINAL STAGE — ENVELOPE** | Bubu & Dudu **guling-guling masuk layar (3 putaran)**, berdiri, lalu **ciuman** sambil hati meletup. |
 | **FINAL BOSS** | "Kamu mau maafin aku?" Tombol **NO selalu kelihatan di layar tapi nggak bisa dipencet**. |
@@ -111,7 +111,7 @@ layar ending. Loop tiap 9 detik.
 | Emoji latar | `BG_ICONS` |
 
 ### Nyetel foto biar pas banget sama lagu
-Default: 25 foto dibagi rata sepanjang lagu (±10 detik per foto).
+Default: 26 foto dibagi rata sepanjang lagu (±9,7 detik per foto).
 Mau foto tertentu muncul pas reff? Isi detiknya:
 
 ```js
@@ -122,10 +122,12 @@ const SLIDE_TIMES = [0, 16, 33, 50, 67, 84, 101, 118, 135, 152, 169, 186, 203, 2
 
 ## Catatan
 
-- Tombol **NO** sengaja dibikin mustahil dipencet: di laptop kabur dari
-  kursor, di HP melompat tiap disentuh. Tapi ada penjaga yang mengecek tiap
-  0,35 detik supaya tombolnya **selalu utuh di dalam layar** — nggak pernah
-  hilang atau kabur keluar.
+- Tombol **NO** lari-larian **di dalam kotak arena** (garis putus-putus di
+  bawah pertanyaan), bukan ke seluruh layar. Kotak itu pakai
+  `overflow:hidden`, jadi tombolnya mustahil keluar. YES diam di tengah
+  arena; setiap NO kabur, dia pindah ke titik terjauh dari kursor yang
+  masih di dalam kotak dan tidak menutupi YES. Di laptop kabur saat kursor
+  mendekat, di HP melompat tiap disentuh — tapi **tidak pernah hilang**.
 - Di layar film: **spasi** = pause, **Esc** = keluar.
 - Stiker Stitch & Bubu Dudu itu karya berhak cipta milik pemiliknya
   masing-masing. Ini dipakai untuk hadiah pribadi, jangan dijual.
