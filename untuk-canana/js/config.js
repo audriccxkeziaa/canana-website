@@ -20,33 +20,47 @@ const SONG_FILE  = "lagu/keepyousafe.mp3";
 const SONG_TITLE = "Keep You Safe — Yahya";
 
 /* ---------------------------------------------------------------------------
-   3. FOTO FILM (15 foto). Taruh fotonya di folder foto/ dengan nama
-      01.jpg sampai 15.jpg . Urutan di bawah = urutan munculnya di film.
+   3. FOTO FILM — 25 foto, urut ak1 sampai ak25.
+      Filenya ada di folder foto/ (ak1.jpg ... ak25.jpg).
+      Urutan daftar di bawah = urutan munculnya di film.
+      Judul & caption boleh kamu ganti semua. Yang penting jangan ubah
+      bagian photo:"foto/akX.jpg" kecuali kamu mau menukar urutan fotonya.
    --------------------------------------------------------------------------- */
 const MEMORIES = [
-  { photo:"foto/01.jpg", title:"AWAL SEMUANYA",      caption:"Hari semuanya mulai berubah." },
-  { photo:"foto/02.jpg", title:"SENYUM ITU",          caption:"Yang benerin hari terburukku." },
-  { photo:"foto/03.jpg", title:"KETAWA KAMU",         caption:"Suara favoritku di dunia." },
-  { photo:"foto/04.jpg", title:"JALAN BARENG",        caption:"Ke mana pun, asal sama kamu." },
-  { photo:"foto/05.jpg", title:"HARI BIASA",          caption:"Ternyata ini yang paling aku kangenin." },
-  { photo:"foto/06.jpg", title:"KAMU MARAH",          caption:"Dan aku tetap nggak mau pergi." },
-  { photo:"foto/07.jpg", title:"BAIKAN LAGI",         caption:"Kita selalu nemu jalan pulang." },
-  { photo:"foto/08.jpg", title:"MAKAN BARENG",        caption:"Kamu selalu nanya aku udah makan apa belum." },
-  { photo:"foto/09.jpg", title:"MALAM PANJANG",       caption:"Ngobrol sampai lupa waktu." },
-  { photo:"foto/10.jpg", title:"KAMU NGANTUK",        caption:"Suaramu pelan, dan aku nurut apa aja." },
-  { photo:"foto/11.jpg", title:"DIAM-DIAM AKU FOTO",  caption:"Maaf ya, kamu lucu banget soalnya." },
-  { photo:"foto/12.jpg", title:"KITA BERDUA",         caption:"Nggak butuh orang lain." },
-  { photo:"foto/13.jpg", title:"HARI YANG BERAT",     caption:"Kamu tetap di sini. Itu cukup." },
-  { photo:"foto/14.jpg", title:"SEKARANG",            caption:"Aku lagi minta maaf, lewat ini." },
-  { photo:"foto/15.jpg", title:"SETERUSNYA",          caption:"Masih banyak bingkai kosong buat kita." }
+  { photo:"foto/ak1.jpg",  title:"AWAL SEMUANYA",       caption:"Hari semuanya mulai berubah." },
+  { photo:"foto/ak2.jpg",  title:"SENYUM ITU",          caption:"Yang benerin hari terburukku." },
+  { photo:"foto/ak3.jpg",  title:"KETAWA KAMU",         caption:"Suara favoritku di dunia." },
+  { photo:"foto/ak4.jpg",  title:"PERTAMA KALI",        caption:"Aku inget semuanya, sedetail itu." },
+  { photo:"foto/ak5.jpg",  title:"KAMU, APA ADANYA",    caption:"Versi ini yang paling aku suka." },
+  { photo:"foto/ak6.jpg",  title:"JALAN BARENG",        caption:"Ke mana pun, asal sama kamu." },
+  { photo:"foto/ak7.jpg",  title:"HARI BIASA",          caption:"Ternyata ini yang paling aku kangenin." },
+  { photo:"foto/ak8.jpg",  title:"DIAM-DIAM AKU FOTO",  caption:"Maaf ya, kamu lucu banget soalnya." },
+  { photo:"foto/ak9.jpg",  title:"MAKAN BARENG",        caption:"Kamu selalu nanya aku udah makan apa belum." },
+  { photo:"foto/ak10.jpg", title:"MALAM PANJANG",       caption:"Ngobrol sampai lupa waktu." },
+  { photo:"foto/ak11.jpg", title:"KAMU NGANTUK",        caption:"Suaramu pelan, dan aku nurut apa aja." },
+  { photo:"foto/ak12.jpg", title:"KITA BERDUA",         caption:"Nggak butuh orang lain." },
+  { photo:"foto/ak13.jpg", title:"KAMU LAGI CANTIK",    caption:"Padahal kamu bilang fotonya jelek." },
+  { photo:"foto/ak14.jpg", title:"HAL KECIL",           caption:"Yang ternyata paling susah dilupain." },
+  { photo:"foto/ak15.jpg", title:"RUMAH",               caption:"Bukan tempat. Kamu." },
+  { photo:"foto/ak16.jpg", title:"KITA KETAWA LAGI",    caption:"Nggak ada alasan, dan itu yang bikin enak." },
+  { photo:"foto/ak17.jpg", title:"HARI YANG BERAT",     caption:"Kamu tetap di sini. Itu cukup." },
+  { photo:"foto/ak18.jpg", title:"KAMU MARAH",          caption:"Dan aku tetap nggak mau pergi." },
+  { photo:"foto/ak19.jpg", title:"AKU YANG SALAH",      caption:"Aku tahu. Aku nggak nyari pembenaran." },
+  { photo:"foto/ak20.jpg", title:"BAIKAN LAGI",         caption:"Kita selalu nemu jalan pulang." },
+  { photo:"foto/ak21.jpg", title:"KAMU MASIH DI SINI",  caption:"Dan itu hal paling aku syukuri." },
+  { photo:"foto/ak22.jpg", title:"SEMUA YANG KITA LEWATIN", caption:"Nggak ada yang mau aku tukar." },
+  { photo:"foto/ak23.jpg", title:"SEKARANG",            caption:"Aku lagi minta maaf, lewat ini." },
+  { photo:"foto/ak24.jpg", title:"KAMU DAN AKU",        caption:"Masih mau, kan?" },
+  { photo:"foto/ak25.jpg", title:"SETERUSNYA",          caption:"Masih banyak bingkai kosong buat kita." }
 ];
 
 /* ---------------------------------------------------------------------------
    4. WAKTU GANTI FOTO (detik, dihitung dari awal lagu)
    Kosongkan [] = dibagi rata otomatis mengikuti panjang lagu
-   (4:21 dibagi 15 foto = sekitar 17 detik per foto).
-   Mau atur sendiri biar pas ketukan? Isi 15 angka, contoh:
-   const SLIDE_TIMES = [0,16,33,50,67,84,101,118,135,152,169,186,203,220,240];
+   (4:21 dibagi 25 foto = sekitar 10 detik per foto).
+   Mau atur sendiri biar pas ketukan? Isi 25 angka (detik), contoh:
+   const SLIDE_TIMES = [0,10,20,30,40,50,60,70,80,90,100,110,120,
+                        130,140,150,160,170,180,190,200,210,220,230,245];
    --------------------------------------------------------------------------- */
 const SLIDE_TIMES = [];
 const OUTRO_S     = 8;     /* sisa detik di akhir lagu buat foto terakhir */
@@ -167,7 +181,7 @@ const TEKS = {
   xpName     : "LOVE LEVEL",
 
   heroTitle  : "US, THE MOVIE",
-  heroDesc   : "Satu film pendek, 15 adegan, satu lagu. Isinya foto-foto yang aku pilih sendiri. Pakai headset ya, biar kerasa.",
+  heroDesc   : "Satu film pendek, 25 adegan, satu lagu. Isinya foto-foto yang aku pilih sendiri. Pakai headset ya, biar kerasa.",
   row1       : "ADEGAN DARI FILM KITA",
 
   reasonTitle: "ACHIEVEMENTS",

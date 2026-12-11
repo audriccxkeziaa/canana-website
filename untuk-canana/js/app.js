@@ -241,16 +241,18 @@ function buildPlayer(){
   MEMORIES.forEach((m,i)=>{
     const s=document.createElement('div'); s.className='slide';
     const bg=m.photo
-      ? '<div class="bg" style="background-image:url(\''+m.photo+'\')"></div>'
-      : '<div class="phb"><b>🎞️</b>slot foto '+pad2(i+1)+'<i>taruh foto/'+pad2(i+1)+'.jpg</i></div>';
+      ? '<div class="blurbg" style="background-image:url(\''+m.photo+'\')"></div>'
+       +'<div class="bg" style="background-image:url(\''+m.photo+'\')"></div>'
+      : '<div class="phb"><b>🎞️</b>slot foto '+(i+1)+'<i>fotonya belum ada</i></div>';
     s.innerHTML=bg+'<div class="vig"></div><div class="cap"><h4>'+m.title+'</h4><p>'+m.caption+'</p></div>';
     player.appendChild(s);
     if(m.photo){
       const probe=new Image();
       probe.onerror=()=>{
         const el=s.querySelector('.bg'); if(!el) return;
+        const blur=s.querySelector('.blurbg'); if(blur) blur.remove();
         const ph=document.createElement('div'); ph.className='phb';
-        ph.innerHTML='<b>🎞️</b>slot foto '+pad2(i+1)+'<i>taruh '+m.photo+'</i>';
+        ph.innerHTML='<b>🎞️</b>slot foto '+(i+1)+'<i>taruh '+m.photo+'</i>';
         el.replaceWith(ph);
       };
       probe.src=m.photo;
@@ -298,8 +300,9 @@ function showSlide(i){
   slides.forEach(s=>s.classList.remove('on'));
   const s=slides[i];
   s.style.setProperty('--ken',Math.max(3,dur+1)+'s');
-  const bg=s.querySelector('.bg'); if(bg){ bg.style.animation='none'; void bg.offsetWidth; bg.style.animation=''; }
-  s.querySelectorAll('.cap h4,.cap p').forEach(el=>{ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; });
+  s.querySelectorAll('.bg,.blurbg,.cap h4,.cap p').forEach(el=>{
+    el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+  });
   s.classList.add('on');
   const info=$('binfo'); if(info) info.textContent=pad2(i+1)+' / '+pad2(slides.length);
 }
@@ -308,11 +311,11 @@ function togglePause(){
   const b=$('btnPause');
   if(paused){
     pauseAt=filmT(); if(haveSong) song.pause(); b.textContent='▶ PLAY';
-    player.querySelectorAll('.slide.on .bg').forEach(e=>e.style.animationPlayState='paused');
+    player.querySelectorAll('.slide.on .bg,.slide.on .blurbg').forEach(e=>e.style.animationPlayState='paused');
   } else {
     if(haveSong) song.play().catch(()=>{}); else virtualT0=performance.now()-pauseAt*1000;
     b.textContent='❚❚ PAUSE';
-    player.querySelectorAll('.slide.on .bg').forEach(e=>e.style.animationPlayState='running');
+    player.querySelectorAll('.slide.on .bg,.slide.on .blurbg').forEach(e=>e.style.animationPlayState='running');
     requestAnimationFrame(filmLoop);
   }
 }

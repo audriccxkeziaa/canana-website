@@ -1,7 +1,11 @@
-﻿WAJIB: taruh 15 foto di folder ini dengan nama persis:
-  01.jpg 02.jpg 03.jpg 04.jpg 05.jpg 06.jpg 07.jpg 08.jpg
-  09.jpg 10.jpg 11.jpg 12.jpg 13.jpg 14.jpg 15.jpg
+SUDAH TERISI: 25 foto (ak1.jpg sampai ak25.jpg), urut 1-25.
 
-Urutan 01 - 15 = urutan munculnya di film.
-Kalau formatnya .png, ubah juga di js/config.js bagian MEMORIES.
-Judul dan caption tiap foto juga diatur di sana.
+Foto ini versi hasil perkecil untuk web (sisi terpanjang 1920px, kualitas 82)
+supaya cepat dibuka di HP. File aslinya tetap utuh di folder induk
+(.claude/projects/C--Users-Gigabyte/memory/ak1.jpeg dst).
+
+Mau menukar urutan atau mengganti judul/caption tiap foto?
+Buka js/config.js bagian MEMORIES.
+
+Mau menambah foto? Taruh di sini (misal ak26.jpg), lalu tambahkan satu baris
+di MEMORIES. Jumlahnya bebas, waktu ganti foto otomatis menyesuaikan lagu.

@@ -1,31 +1,26 @@
 # FOR CANANA 💙 — tema GAME + Stitch
 
 Website satu halaman berbentuk game retro: 3 level, boss fight, XP,
-achievement, dan satu "film" berisi 15 foto yang jalan barengan lagu.
+achievement, dan satu "film" berisi 25 foto yang jalan barengan lagu.
 Stiker Stitch dan Bubu-Dudu-nya dipotong dari gambar yang kamu kirim.
 
 ---
 
-## 🚀 TINGGAL 2 LANGKAH
+## 🚀 TINGGAL 1 LANGKAH
 
-### 1. Masukin 15 foto
-Taruh di folder `foto/` dengan nama persis:
-
-```
-foto/01.jpg  foto/02.jpg  ...  foto/15.jpg
-```
-
-Urutan 01 → 15 = urutan munculnya di film. Kalau formatnya `.png`,
-ubah juga di `js/config.js` bagian `MEMORIES`.
-
-### 2. Ganti kata-katanya
+### Ganti kata-katanya
 Buka `js/config.js` bagian **nomor 9**. Ganti `YES_TITLE` dan `NOTE`
 dengan kalimat kamu sendiri — itu yang muncul setelah dia pencet **YES**.
 
 Simpan (Ctrl+S) → refresh browser (Ctrl+Shift+R). Selesai.
 
-> Lagunya **sudah terpasang**: `lagu/keepyousafe.mp3` (4 menit 21 detik).
-> Stikernya **sudah terpasang** di folder `aset/`.
+> Semua sudah terpasang:
+> - **25 foto** di `foto/` (`ak1.jpg` … `ak25.jpg`), urut 1 → 25
+> - **Lagu** `lagu/keepyousafe.mp3` (4 menit 21 detik)
+> - **Stiker** Stitch & Bubu Dudu di `aset/`
+
+Mau menukar urutan foto, atau mengganti judul & caption tiap foto?
+Semuanya ada di `js/config.js` bagian `MEMORIES` (nomor 3).
 
 ---
 
@@ -50,7 +45,7 @@ di mode `file://`.
 |---|---|
 | **STAGE 00** | Layar kunci arcade. Kode: `2606`. Salah → Stitch marah & gemetar. Benar → Stitch lompat kegirangan. |
 | **LEVEL SELECT** | 3 kartu level, penghitung detik sejak jadian, bar LOVE LEVEL. |
-| **LEVEL 01 — MEMORY CINEMA** | Ala Netflix versi game. Tekan PUTAR FILMNYA → 15 foto jalan sendiri kayak video, **ganti fotonya disetir langsung sama lagunya**. |
+| **LEVEL 01 — MEMORY CINEMA** | Ala Netflix versi game. Tekan PUTAR FILMNYA → 25 foto jalan sendiri kayak video, **ganti fotonya disetir langsung sama lagunya**. |
 | **LEVEL 02 — ACHIEVEMENTS** | Alasan dibuka satu per satu + XP + notif achievement. |
 | **FINAL STAGE — ENVELOPE** | Bubu & Dudu **guling-guling masuk layar (3 putaran)**, berdiri, lalu **ciuman** sambil hati meletup. |
 | **FINAL BOSS** | "Kamu mau maafin aku?" Tombol **NO selalu kelihatan di layar tapi nggak bisa dipencet**. |
@@ -116,7 +111,7 @@ layar ending. Loop tiap 9 detik.
 | Emoji latar | `BG_ICONS` |
 
 ### Nyetel foto biar pas banget sama lagu
-Default: 15 foto dibagi rata sepanjang lagu (±17 detik per foto).
+Default: 25 foto dibagi rata sepanjang lagu (±10 detik per foto).
 Mau foto tertentu muncul pas reff? Isi detiknya:
 
 ```js

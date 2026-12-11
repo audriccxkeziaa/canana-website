@@ -7,7 +7,7 @@ discan pakai kamera HP.
 
 ## ⚠️ SEBELUM MULAI — WAJIB
 
-Masukkan dulu **15 foto** ke folder `foto/` dengan nama `01.jpg` … `15.jpg`.
+25 foto sudah terpasang di folder `foto/` (`ak1.jpg` … `ak25.jpg`).
 Kalau belum, filmnya jalan tapi isinya kotak kosong.
 
 Cek dulu di laptop:
