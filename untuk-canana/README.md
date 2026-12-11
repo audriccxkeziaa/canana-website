@@ -47,6 +47,7 @@ di mode `file://`.
 | **STAGE 00** | Layar kunci arcade. Kode: `2606`. Salah → Stitch marah & gemetar. Benar → Stitch lompat, lalu **"I LOVE YOU" meledak satu layar** + hujan hati. |
 | **LEVEL SELECT** | Foto **manusia putih** dalam bingkai polaroid melayang (boleh diklik), 3 kartu level, penghitung detik sejak jadian, bar LOVE LEVEL. |
 | **LEVEL 01 — MEMORY CINEMA** | Ala Netflix versi game, logonya **SHORT MOVIE FOR CANANA**. Tekan PUTAR FILMNYA → 26 foto jalan sendiri kayak video, **ganti fotonya disetir langsung sama lagunya**. |
+| ↳ **Penutup film** | 22 detik terakhir lagu: layar menggelap → **THE END** → "Once again," → "I love you in every universe" → **baru hati muncul** (berdetak + confetti + hati melayang). Teksnya di `END_TITLE`, `END_LINE1`, `END_LINE2`. |
 | **LEVEL 02 — ACHIEVEMENTS** | Alasan dibuka satu per satu + XP + notif achievement. |
 | **FINAL STAGE — ENVELOPE** | Bubu & Dudu **guling-guling masuk layar (3 putaran)**, berdiri, lalu **ciuman** sambil hati meletup. |
 | **FINAL BOSS** | "Kamu mau maafin aku?" Tombol **NO selalu kelihatan di layar tapi nggak bisa dipencet**. |

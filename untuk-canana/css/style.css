@@ -528,6 +528,50 @@ h1,h2,h3{margin:0;line-height:1.15}
   22%{opacity:1;transform:translate(-50%,-14px) scale(1.08)}
   100%{opacity:0;transform:translate(-50%,-80px) scale(1)}}
 
+/* ==========================================================================
+   PENUTUP FILM: THE END  ->  Once again,  ->  I love you in every universe  ->  hati
+   (kelas .in dipasang dari JS sesuai waktu lagu, lihat endingState di app.js)
+   ========================================================================== */
+.endseq{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,rgba(28,8,32,.95),rgba(0,0,0,.985) 72%);
+  opacity:0;transition:opacity 2.2s ease}
+.endseq.on{opacity:1}
+#player .barw{transition:opacity 1.2s ease}
+#player.ending .barw{opacity:0}
+
+.es-in{position:relative;z-index:1;width:min(92vw,900px);display:grid;place-items:center;text-align:center}
+.es-end,.es-after{grid-area:1/1}
+
+.es-end{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,17vw,150px);line-height:1;color:#fff;
+  letter-spacing:.9em;padding-left:.9em;opacity:0;transform:scale(.94);
+  text-shadow:0 0 40px rgba(255,127,174,.55),0 0 90px rgba(255,51,85,.3);
+  transition:opacity 1.8s ease,letter-spacing 5s cubic-bezier(.2,.8,.3,1),padding-left 5s cubic-bezier(.2,.8,.3,1),transform 5s ease}
+.es-end.in{opacity:1;letter-spacing:.3em;padding-left:.3em;transform:scale(1)}
+
+.es-after{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vw,14px)}
+.es-l1,.es-l2{opacity:0;transform:translateY(18px);
+  transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.9,.3,1)}
+.es-l1.in,.es-l2.in{opacity:1;transform:none}
+.es-l1{font-family:'Caveat',cursive;font-size:clamp(20px,5.6vw,34px);font-weight:600;color:#9fdcff;letter-spacing:1px}
+.es-l2{font-family:'Caveat',cursive;font-size:clamp(34px,10.4vw,74px);font-weight:700;line-height:1.08;max-width:14ch;
+  background:linear-gradient(180deg,#fff,#ffd4e5 55%,#ff8fbc);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,127,174,.55))}
+
+/* hati: gambar SVG, bukan emoji, jadi pasti kebaca di HP mana pun */
+.es-heart{width:clamp(76px,20vw,130px);margin-top:clamp(10px,3vw,22px);opacity:0;transform:scale(.2);
+  transition:opacity .6s ease,transform .9s cubic-bezier(.2,1.7,.35,1)}
+.es-heart.in{opacity:1;transform:scale(1)}
+.es-heart svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 55%;
+  filter:drop-shadow(0 0 22px rgba(255,79,139,.85))}
+.es-heart.in svg{animation:esBeat 1.15s ease-in-out .9s infinite}
+@keyframes esBeat{0%,100%{transform:scale(1)}16%{transform:scale(1.16)}32%{transform:scale(.98)}48%{transform:scale(1.1)}64%{transform:scale(1)}}
+
+.es-float{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.es-float span{position:absolute;bottom:-12%;opacity:0;animation:esRise var(--d,9s) linear var(--dl,0s) infinite}
+@keyframes esRise{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}12%{opacity:.9}
+  100%{transform:translateY(-118vh) scale(1.25) rotate(var(--r,20deg));opacity:0}}
+#player.paused .es-heart svg,#player.paused .es-float span{animation-play-state:paused}
+
 @media(max-width:620px){
   :root{--hud:54px}
   .lvl{min-height:172px;padding-top:30px}

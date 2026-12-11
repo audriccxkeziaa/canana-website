@@ -67,7 +67,6 @@ const MEMORIES = [
    Mau atur sendiri biar pas ketukan? Isi 26 angka (detik), urut dari kecil.
    --------------------------------------------------------------------------- */
 const SLIDE_TIMES = [];
-const OUTRO_S     = 8;     /* sisa detik di akhir lagu buat foto terakhir */
 const SLIDE_MS    = 8000;  /* cadangan, dipakai kalau lagunya gagal dimuat */
 
 /* ---------------------------------------------------------------------------
@@ -110,7 +109,7 @@ const CORRECT_MSG = "ACCESS GRANTED 💘 Ohana terdeteksi.";
    7. ACHIEVEMENTS — alasan aku sayang kamu. Pakai <b>kata</b> buat menebalkan.
    --------------------------------------------------------------------------- */
 const REASONS = [
-  "Canana adalah <b>manusia putih</b> teryucu yang paling manis sedunia. 🤍",
+  "Canana adalah <b>manusia putih</b> teryucu yang paling manis sedunia. 🌸",
   "Canana selalu kangen sama Cununus tiap hari, dan yapping ke Cununus <b>24/7</b>. 🗣️",
   "Canana selalu excited ke Cununus, <b>24/7</b>, nggak ada jeda. ✨",
   "Canana selalu sayang, ngerawat, dan perhatian ke Cununus, <b>24/7</b>. 💗",
@@ -131,7 +130,7 @@ const REASONS = [
 const TEASES = [
   "eh, tombolnya gerak 😁","hmm, coba lagi 🙃","tombol itu nggak setuju sama kamu 😳",
   "yang satunya ada di situ lho 👀","serius mau pencet yang itu? 🥺",
-  "dia takut sama kamu 🫠","masih lari 😭","staminanya bagus juga 🏃",
+  "dia takut sama kamu 😅","masih lari 😭","staminanya bagus juga 🏃",
   "nggak bakal kekejar, dia lagi jatuh cinta ❤️","pencet yes aja, lebih gampang 💙",
   "tombolnya memilih kekerasan 😤","oke sekarang dia pamer ✨",
   "626 percobaan, tetap nggak ketangkep 👽","aku yang bikin dia gitu. maaf ya 😌",
@@ -152,11 +151,11 @@ const NOTE = [
 
   "Jujur, dari lubuk hatiku yang paling dalam, aku nggak pengen kita terus-terusan berantem. Beberapa hari ini aku ngerenungin diriku sendiri — aku yang dulu, pas awal pacaran sama kamu. Yang sabar, yang sayang banget, yang mau ngertiin kamu.",
 
-  "Tapi balik jadi aku yang awal itu bukan jalan keluar terbaik. Kenapa? Karena waktu awal aku belum tau burukmu, belum tau egomu, belum tau segalanya tentang kamu — suka dukamu, kebiasaanmu, cara kamu mandang sesuatu. Begitu juga sebaliknya, pandangan kamu ke aku waktu awal ketemu sama sekarang itu beda. 🤍",
+  "Tapi balik jadi aku yang awal itu bukan jalan keluar terbaik. Kenapa? Karena waktu awal aku belum tau burukmu, belum tau egomu, belum tau segalanya tentang kamu — suka dukamu, kebiasaanmu, cara kamu mandang sesuatu. Begitu juga sebaliknya, pandangan kamu ke aku waktu awal ketemu sama sekarang itu beda. 🌸",
 
   "Yang bisa kita lakuin cuma satu: terus beradaptasi di setiap keadaan, dan nyoba jadi lebih baik. Bukan balik ke versi lama, tapi tumbuh jadi versi yang lebih ngerti.",
 
-  "Makanya aku mohon, ayo kita udahan berantemnya. Aku nggak bisa hidup tanpa kamu. Aku kangen kamu tiap hari. Aku pengen rasanya kerja dengan kamu ada di sampingku, bisa meluk kamu buat ngilangin capekku. 🫂",
+  "Makanya aku mohon, ayo kita udahan berantemnya. Aku nggak bisa hidup tanpa kamu. Aku kangen kamu tiap hari. Aku pengen rasanya kerja dengan kamu ada di sampingku, bisa meluk kamu buat ngilangin capekku. 🤗",
 
   "Aku minta maaf atas semua salahku — dari perkataanku, sampai tindakanku ke kamu. Harusnya aku lebih bisa ngertiin kamu pas kamu lagi sakit dan lagi masa pemulihan. Aku cuma lagi capek tiap hari, tapi bukan berarti aku stres dan ngerasa kepaksa kerja buat kamu.",
 
@@ -168,7 +167,7 @@ const NOTE = [
 
   "I love you in every universe, my love. ❤️💘💞💓💗",
 
-  "Pulang ya, Canana. Aku di sini, nungguin kamu. 🤍"
+  "Pulang ya, Canana. Aku di sini, nungguin kamu. 💙"
 ];
 
 /* ---------------------------------------------------------------------------
@@ -179,7 +178,7 @@ const CLOSER = [
   "Ini kecil. Tapi yang aku maksud di baliknya nggak kecil.",
   "Kamu ohana aku, Canana. Nobody gets left behind, nobody gets forgotten.",
   "Aku sayang kamu. Masih. Lebih. Selalu.",
-  "I love you 1 billion, manusia putihku. 🤍"
+  "I love you 1 billion, manusia putihku. 🌸"
 ];
 const CLOSER_SIGN = "— dari aku, yang lagi minta maaf";
 const SIGNATURE   = "— Cununus 💙";
@@ -204,7 +203,7 @@ const TEKS = {
   /* kartu foto manusia putih di halaman awal */
   putihTag   : "★ MANUSIA PUTIH ★",
   putihCap   : "manusia putih teryucu sedunia",
-  putihSub   : "ini dia orangnya. iya, kamu. 🤍",
+  putihSub   : "ini dia orangnya. iya, kamu. 💗",
 
   heroTitle  : "US, THE MOVIE",
   heroDesc   : "Satu film pendek, 26 adegan, satu lagu. Isinya foto-foto yang aku pilih sendiri buat kamu. Pakai headset ya, biar lebih kerasa.",
@@ -239,7 +238,14 @@ const LOVE_WORDS = [
 const LOVE_BURST = ["I","LOVE","YOU"];
 const LOVE_BURST_SUB = "1 BILLION, CANANA 💗";
 
+/* penutup film (Memory Cinema), urutannya:
+   THE END  ->  kalimat 1  ->  kalimat 2  ->  baru hati muncul.
+   Mulainya 22 detik sebelum lagu habis, jadi lagunya masih nyala. */
+const END_TITLE = "THE END";
+const END_LINE1 = "Once again,";
+const END_LINE2 = "I love you in every universe";
+
 /* ---------------------------------------------------------------------------
    13. EMOJI YANG MELAYANG DI LATAR
    --------------------------------------------------------------------------- */
-const BG_ICONS = ["💙","🌺","🌴","🍍","🥥","⭐","🌊","🫧","👽","🎮","💗"];
+const BG_ICONS = ["💙","🌺","🌴","🍍","🥥","⭐","🌊","💫","👽","🎮","💗"];

@@ -119,7 +119,7 @@ function loveBurst(done){
     setTimeout(()=>s.classList.add('beat'),(i*340)+700);
   });
   $('lbSub').textContent=(typeof LOVE_BURST_SUB!=='undefined')?LOVE_BURST_SUB:'1 BILLION 💗';
-  const EM=['💗','❤️','💕','💞','🤍','💘','✨','💙'];
+  const EM=['💗','❤️','💕','💞','💖','💘','✨','💙'];
   for(let i=0;i<26;i++){
     const s=document.createElement('span');
     s.textContent=EM[(Math.random()*EM.length)|0];
@@ -196,7 +196,7 @@ function check(){
       loveBurst(()=>{
         go('sHub');
         startAmbient();
-        toast('🔓','STAGE 00 CLEARED','+100 XP. Selamat datang, manusia putih. 🤍');
+        toast('🔓','STAGE 00 CLEARED','+100 XP. Selamat datang, manusia putih. 🌸');
       });
     },900);
   } else {
@@ -259,7 +259,7 @@ $('rainTrigger').addEventListener('click',()=>{ rain(); addScore(10); });
 set('putihTag',TEKS.putihTag); set('putihCap',TEKS.putihCap); set('putihSub',TEKS.putihSub);
 (function(){
   const card=$('putihCard'); if(!card) return;
-  const KATA=['yucu banget 🤍','manis kayak gulali 🍬','manusia putihku 💗','cantik banget sih 😳','i love you 1 billion ✨'];
+  const KATA=['yucu banget 🌸','manis kayak gulali 🍬','manusia putihku 💗','cantik banget sih 😳','i love you 1 billion ✨'];
   let k=0;
   card.addEventListener('click',e=>{
     card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
@@ -299,7 +299,9 @@ $('btnSkipCinema').addEventListener('click',()=>go('sHub'));
 
 /* ===================== FILM: 26 FOTO, SINKRON SAMA LAGU ===================== */
 const song=$('song'), player=$('player');
+const ENDING_S=22;   /* 22 detik terakhir lagu dipakai buat THE END + penutup */
 let haveSong=false, filmOn=false, curIdx=-1, times=[], virtualT0=0, paused=false, pauseAt=0;
+let holdAt=0, heartFired=false;
 
 if(SONG_FILE){
   song.src=SONG_FILE;
@@ -309,13 +311,13 @@ if(SONG_FILE){
 function computeTimes(){
   const n=MEMORIES.length;
   if(Array.isArray(SLIDE_TIMES)&&SLIDE_TIMES.length===n){ times=SLIDE_TIMES.slice(); return; }
-  const dur=(haveSong&&isFinite(song.duration)&&song.duration>5)?song.duration:n*(SLIDE_MS/1000);
-  const usable=Math.max(dur-OUTRO_S,n*2.5);
+  const dur=(haveSong&&isFinite(song.duration)&&song.duration>5)?song.duration:n*(SLIDE_MS/1000)+ENDING_S;
+  const usable=Math.max(dur-ENDING_S,n*2.5);
   times=Array.from({length:n},(_,i)=>+(i*usable/n).toFixed(2));
 }
 computeTimes();
 function filmTotal(){
-  return (haveSong&&isFinite(song.duration)&&song.duration>5)?song.duration:times[times.length-1]+SLIDE_MS/1000;
+  return (haveSong&&isFinite(song.duration)&&song.duration>5)?song.duration:times[times.length-1]+SLIDE_MS/1000+ENDING_S;
 }
 function mmss(t){ return pad2(Math.floor(t/60))+':'+pad2(Math.floor(t%60)); }
 function showLen(){
@@ -348,6 +350,24 @@ function buildPlayer(){
       probe.src=m.photo;
     }
   });
+  /* penutup: THE END -> kalimat -> hati (digerakkan oleh waktu lagu, lihat endingState) */
+  const ET=(typeof END_TITLE!=='undefined')?END_TITLE:'THE END';
+  const E1=(typeof END_LINE1!=='undefined')?END_LINE1:'Once again,';
+  const E2=(typeof END_LINE2!=='undefined')?END_LINE2:'I love you in every universe';
+  const es=document.createElement('div'); es.className='endseq'; es.id='endSeq';
+  es.innerHTML='<div class="es-float" id="esFloat"></div><div class="es-in">'
+    +'<div class="es-end" id="esEnd">'+ET+'</div>'
+    +'<div class="es-after">'
+      +'<div class="es-l1" id="esL1">'+E1+'</div>'
+      +'<div class="es-l2" id="esL2">'+E2+'</div>'
+      +'<div class="es-heart" id="esHeart"><svg viewBox="0 0 100 90" aria-hidden="true">'
+        +'<defs><linearGradient id="esGrad" x1="0" y1="0" x2="0" y2="1">'
+        +'<stop offset="0" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ff3f84"/></linearGradient></defs>'
+        +'<path fill="url(#esGrad)" d="M50 86C18 62 2 44 2 26 2 12 13 3 26 3c10 0 19 6 24 15C55 9 64 3 74 3c13 0 24 9 24 23 0 18-16 36-48 60z"/>'
+        +'<path fill="#fff" opacity=".55" d="M20 17c-6 3-9 9-8 15 .5-5 3-9 8-12 4-2 9-2 12 0-3-4-8-5-12-3z"/>'
+      +'</svg></div>'
+    +'</div></div>';
+  player.appendChild(es);
   const bar=document.createElement('div'); bar.className='barw';
   bar.innerHTML='<div class="barbg"><div id="barf"></div></div>'+
     '<div class="barinfo"><span id="binfo">01 / '+pad2(MEMORIES.length)+'</span><span id="btime">00:00</span><span>'+SONG_TITLE+'</span></div>';
@@ -360,7 +380,7 @@ function buildPlayer(){
 }
 function startFilm(){
   buildPlayer(); computeTimes(); stopAmbient();
-  filmOn=true; paused=false; curIdx=-1;
+  filmOn=true; paused=false; curIdx=-1; holdAt=0; resetEnding();
   player.classList.add('on');
   if(haveSong){ try{ song.currentTime=0; song.volume=.85; song.play().catch(()=>{}); }catch(e){} }
   virtualT0=performance.now();
@@ -370,6 +390,7 @@ function startFilm(){
 }
 function filmT(){
   if(paused) return pauseAt;
+  if(haveSong&&song.ended) return filmTotal();
   return (haveSong&&!song.paused)?song.currentTime:(performance.now()-virtualT0)/1000;
 }
 function filmLoop(){
@@ -379,8 +400,55 @@ function filmLoop(){
   if(idx!==curIdx) showSlide(idx);
   const bf=$('barf'); if(bf) bf.style.width=clamp(t/total*100,0,100)+'%';
   const bt=$('btime'); if(bt) bt.textContent=mmss(t)+' / '+mmss(total);
-  if(t>=total-0.05||(haveSong&&song.ended)){ endFilm(); return; }
+  endingState(t);
+  /* lagu habis: tahan layar hati ±3 detik, baru keluar */
+  if(t>=total-0.05||(haveSong&&song.ended)){
+    if(!holdAt) holdAt=performance.now();
+    if(performance.now()-holdAt>3000){ endFilm(); return; }
+  }
   requestAnimationFrame(filmLoop);
+}
+
+/* ---- penutup film ----
+   Semua dihitung dari e = detik sejak penutup mulai (22 detik sebelum lagu habis),
+   jadi ikut berhenti saat di-pause dan nggak bisa meleset dari lagunya.
+     e 0.0  layar menggelap
+     e 1.8  "THE END" muncul        e 6.4  "THE END" menghilang
+     e 7.8  "Once again,"           e 9.6  "I love you in every universe"
+     e 13.4 baru hati muncul + confetti + hati-hati melayang */
+function resetEnding(){
+  heartFired=false;
+  const es=$('endSeq'); if(es) es.classList.remove('on');
+  player.classList.remove('ending','paused');
+  ['esEnd','esL1','esL2','esHeart'].forEach(id=>{ const el=$(id); if(el) el.classList.remove('in'); });
+  const f=$('esFloat'); if(f) f.innerHTML='';
+}
+function spawnEndHearts(){
+  const box=$('esFloat'); if(!box) return; box.innerHTML='';
+  const EM=['💗','❤️','💕','💞','💘'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');
+    s.textContent=EM[(Math.random()*EM.length)|0];
+    s.style.left=(Math.random()*94)+'%';
+    s.style.fontSize=(16+Math.random()*26).toFixed(0)+'px';
+    s.style.setProperty('--d',(7+Math.random()*6).toFixed(1)+'s');
+    s.style.setProperty('--dl',(Math.random()*5).toFixed(1)+'s');
+    s.style.setProperty('--r',((Math.random()-.5)*60).toFixed(0)+'deg');
+    box.appendChild(s);
+  }
+}
+function endingState(t){
+  const es=$('endSeq'); if(!es) return;
+  const e=t-(filmTotal()-ENDING_S);
+  const on=(id,v)=>{ const el=$(id); if(el) el.classList.toggle('in',v); };
+  es.classList.toggle('on',e>=0);
+  player.classList.toggle('ending',e>=0);
+  on('esEnd', e>=1.8 && e<6.4);
+  on('esL1',  e>=7.8);
+  on('esL2',  e>=9.6);
+  const heart=e>=13.4;
+  on('esHeart',heart);
+  if(heart&&!heartFired){ heartFired=true; spawnEndHearts(); boom(); chime(); }
 }
 function showSlide(i){
   curIdx=i;
@@ -397,7 +465,7 @@ function showSlide(i){
   const info=$('binfo'); if(info) info.textContent=pad2(i+1)+' / '+pad2(slides.length);
 }
 function togglePause(){
-  paused=!paused;
+  paused=!paused; player.classList.toggle('paused',paused);
   const b=$('btnPause');
   if(paused){
     pauseAt=filmT(); if(haveSong) song.pause(); b.textContent='▶ PLAY';
@@ -411,7 +479,7 @@ function togglePause(){
 }
 function endFilm(){
   if(!filmOn) return;
-  filmOn=false; paused=false;
+  filmOn=false; paused=false; resetEnding();
   if(haveSong){ try{ song.pause(); song.currentTime=0; }catch(e){} }
   player.classList.remove('on');
   player.querySelectorAll('.slide').forEach(s=>s.classList.remove('on'));
@@ -571,6 +639,25 @@ btnYes.addEventListener('click',()=>{
 
 /* ===================== ENDING ===================== */
 let typing=false;
+
+/* Pecah teks jadi "karakter utuh". Emoji itu sering terdiri dari 2+ kode
+   (pasangan surrogate, ❤ + variation selector, dsb). Kalau diketik per kode,
+   emojinya tampil setengah-setengah dan di sebagian HP jadi kotak. */
+function graphemes(s){
+  if(typeof Intl!=='undefined' && Intl.Segmenter){
+    try{ return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s),x=>x.segment); }catch(e){}
+  }
+  const cps=Array.from(s), out=[];
+  for(let i=0;i<cps.length;i++){
+    let g=cps[i];
+    while(i+1<cps.length && (cps[i+1]==='️'||cps[i+1]==='‍'||/[\u{1F3FB}-\u{1F3FF}]/u.test(cps[i+1]))){
+      i++; g+=cps[i];
+      if(cps[i]==='‍' && i+1<cps.length){ i++; g+=cps[i]; }
+    }
+    out.push(g);
+  }
+  return out;
+}
 function typeNote(){
   if(typing) return; typing=true;
   const box=$('typed'); box.innerHTML=''; let pi=0;
@@ -587,12 +674,13 @@ function typeNote(){
       return;
     }
     const p=document.createElement('p'); box.appendChild(p); p.appendChild(cur);
-    const t=NOTE[pi]; let ci=0;
+    const chars=graphemes(NOTE[pi]); let ci=0;
     (function type(){
-      if(ci<t.length){
-        cur.remove(); p.appendChild(document.createTextNode(t.charAt(ci++))); p.appendChild(cur);
+      if(ci<chars.length){
+        const g=chars[ci++];
+        cur.remove(); p.appendChild(document.createTextNode(g)); p.appendChild(cur);
         if(ci%4===0) click();
-        setTimeout(type, t.charAt(ci-1)==='.'?160:32);
+        setTimeout(type, g==='.'?160:(g.length>2?90:32));
       } else { pi++; setTimeout(nextPara,600); }
     })();
   })();
