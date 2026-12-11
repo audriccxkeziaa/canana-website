@@ -68,6 +68,74 @@ document.addEventListener('dblclick',e=>{
   if(b.classList.contains('hula')){ chime(); toast('🕺','HULA MODE','Stitch mulai joget. Klik 2x lagi buat berhenti.'); }
 });
 
+/* ==========================================================================
+   KATA-KATA CINTA — melayang terus di seluruh website
+   ========================================================================== */
+const LW = (typeof LOVE_WORDS!=='undefined'&&LOVE_WORDS.length)?LOVE_WORDS:['I LOVE YOU','I MISS YOU'];
+const loveLayer=$('lovelayer');
+function spawnLove(){
+  if(!loveLayer||document.hidden) return;
+  const el=document.createElement('div');
+  el.className='lovefloat';
+  const txt=LW[(Math.random()*LW.length)|0];
+  el.textContent=txt;
+  const big=txt.indexOf('1 BILLION')>=0;
+  const dur=(big?22:16)+Math.random()*10;
+  el.style.left=(Math.random()*88+2)+'%';
+  el.style.top='100vh';
+  el.style.fontSize=(big?(10+Math.random()*5):(7+Math.random()*4)).toFixed(1)+'px';
+  el.style.color=['#ff8fbc','#58e2ff','#ffd36e','#9fe8c4','#c9a6ff'][(Math.random()*5)|0];
+  el.style.setProperty('--rot',(Math.random()*16-8).toFixed(1)+'deg');
+  el.style.setProperty('--op',(big?.5:.28)+Math.random()*.18);
+  el.style.animationDuration=dur+'s';
+  el.style.animationIterationCount='1';
+  el.style.textShadow='0 0 12px currentColor';
+  loveLayer.appendChild(el);
+  setTimeout(()=>el.remove(),dur*1000+400);
+}
+for(let i=0;i<7;i++) setTimeout(spawnLove,i*900);
+setInterval(spawnLove,2300);
+
+/* kata cinta kecil yang meletik di titik tertentu */
+function lovePop(x,y,txt){
+  const el=document.createElement('div');
+  el.className='lovepop'; el.textContent=txt||LW[(Math.random()*LW.length)|0];
+  el.style.left=x+'px'; el.style.top=y+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1600);
+}
+
+/* ledakan I LOVE YOU setelah sandi bener */
+function loveBurst(done){
+  const box=$('loveburst'), row=$('lbRow'), hs=$('lbHearts');
+  if(!box){ if(done) done(); return; }
+  const words=(typeof LOVE_BURST!=='undefined'&&LOVE_BURST.length)?LOVE_BURST:['I','LOVE','YOU'];
+  row.innerHTML=''; hs.innerHTML='';
+  words.forEach((w,i)=>{
+    const s=document.createElement('span');
+    s.className='lb-w'; s.textContent=w;
+    s.style.animationDelay=(i*.34)+'s';
+    row.appendChild(s);
+    setTimeout(()=>s.classList.add('beat'),(i*340)+700);
+  });
+  $('lbSub').textContent=(typeof LOVE_BURST_SUB!=='undefined')?LOVE_BURST_SUB:'1 BILLION 💗';
+  const EM=['💗','❤️','💕','💞','🤍','💘','✨','💙'];
+  for(let i=0;i<26;i++){
+    const s=document.createElement('span');
+    s.textContent=EM[(Math.random()*EM.length)|0];
+    s.style.left=(Math.random()*100)+'%'; s.style.top=(Math.random()*100)+'%';
+    s.style.setProperty('--dx',((Math.random()-.5)*440).toFixed(0)+'px');
+    s.style.setProperty('--dy',((Math.random()-.5)*440).toFixed(0)+'px');
+    s.style.setProperty('--rr',((Math.random()-.5)*360).toFixed(0)+'deg');
+    s.style.animationDelay=(Math.random()*1.1).toFixed(2)+'s';
+    hs.appendChild(s);
+  }
+  box.classList.add('on');
+  setTimeout(()=>boom(),300);
+  setTimeout(()=>rain(),1100);
+  setTimeout(()=>{ box.classList.remove('on'); if(done) done(); },3400);
+}
+
 /* ===================== HUD ===================== */
 let score=0, lives=3;
 function addScore(n){ score+=n; $('score').textContent=score; }
@@ -124,7 +192,13 @@ function check(){
     chime(); boom(); addScore(100);
     clearTimeout(wrongTimer); sk.classList.remove('rage');
     setSticker(sk,STIKER.lockRight,'bounce');
-    setTimeout(()=>{ go('sHub'); toast('🔓','STAGE 00 CLEARED','+100 XP. Selamat datang, Canana.'); },1400);
+    setTimeout(()=>{
+      loveBurst(()=>{
+        go('sHub');
+        startAmbient();
+        toast('🔓','STAGE 00 CLEARED','+100 XP. Selamat datang, manusia putih. 🤍');
+      });
+    },900);
   } else {
     box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
     $('lockMsg').textContent=WRONG[Math.min(wrongCount,WRONG.length-1)];
@@ -181,6 +255,22 @@ document.querySelectorAll('.lvl').forEach(c=>{
 });
 $('rainTrigger').addEventListener('click',()=>{ rain(); addScore(10); });
 
+/* kartu foto manusia putih */
+set('putihTag',TEKS.putihTag); set('putihCap',TEKS.putihCap); set('putihSub',TEKS.putihSub);
+(function(){
+  const card=$('putihCard'); if(!card) return;
+  const KATA=['yucu banget 🤍','manis kayak gulali 🍬','manusia putihku 💗','cantik banget sih 😳','i love you 1 billion ✨'];
+  let k=0;
+  card.addEventListener('click',e=>{
+    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+    setTimeout(()=>card.classList.remove('pop'),700);
+    burst(e.clientX,e.clientY,16); chirp(); addScore(5);
+    lovePop(e.clientX,e.clientY-20,KATA[k++%KATA.length]);
+  });
+  const img=card.querySelector('img');
+  if(img) img.addEventListener('error',()=>{ $('putihSub').textContent='(taruh fotonya di foto/manusiaputih.jpg ya)'; });
+})();
+
 /* ===================== CINEMA ===================== */
 function playIntro(){
   const i=$('intro'), h=i.querySelector('.introL');
@@ -207,7 +297,7 @@ document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click
 $('btnPlay').addEventListener('click',startFilm);
 $('btnSkipCinema').addEventListener('click',()=>go('sHub'));
 
-/* ===================== FILM: 15 FOTO SINKRON LAGU ===================== */
+/* ===================== FILM: 26 FOTO, SINKRON SAMA LAGU ===================== */
 const song=$('song'), player=$('player');
 let haveSong=false, filmOn=false, curIdx=-1, times=[], virtualT0=0, paused=false, pauseAt=0;
 
@@ -326,8 +416,9 @@ function endFilm(){
   player.classList.remove('on');
   player.querySelectorAll('.slide').forEach(s=>s.classList.remove('on'));
   const b=$('btnPause'); if(b) b.textContent='❚❚ PAUSE';
-  addScore(150); toast('🏅','LEVEL 01 CLEARED','+150 XP. Makasih udah nonton.');
+  addScore(150); toast('🏅','LEVEL 01 CLEARED','+150 XP. Makasih udah nonton. 💗');
   go('sHub');
+  if(bgmWanted) setTimeout(startAmbient,400);   /* backsound nyala lagi */
 }
 document.addEventListener('keydown',e=>{
   if(!filmOn) return;
@@ -567,29 +658,38 @@ function draw(){
 }
 
 /* ===================== SUARA ===================== */
-const musicBtn=$('music');
-let ac=null, ambient=false, noteTimer=null;
-const MEL=[523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,523.25,659.25,784,659.25];
+const musicBtn=$('music'), bgm=$('bgm');
+let ac=null, ambient=false, bgmWanted=false;
 function AC(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} return ac; }
-function startAmbient(){
-  if(ambient||filmOn) return;
-  if(!AC()){ musicBtn.style.display='none'; return; }
-  ambient=true; musicBtn.textContent='🔊'; let i=0;
-  (function loop(){
-    if(!ambient) return;
-    const f=MEL[i%MEL.length];
-    [f,f*2,f*1.5].forEach((fr,k)=>{
-      const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime;
-      o.type=k?'sine':'triangle'; o.frequency.value=fr;
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(k?.011:.03,t+.06);
-      g.gain.exponentialRampToValueAtTime(.0001,t+1.7);
-      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+1.8);
-    });
-    i++; noteTimer=setTimeout(loop,640);
+
+/* backsound website = lagu beneran (Hong Kong — The Weeknd) */
+if(typeof BACKSOUND_FILE!=='undefined' && BACKSOUND_FILE){
+  bgm.src=BACKSOUND_FILE; bgm.loop=true; bgm.volume=0;
+  musicBtn.title=BACKSOUND_TITLE;
+}
+function fadeBgm(to,ms){
+  const from=bgm.volume, t0=performance.now();
+  (function step(){
+    const k=Math.min(1,(performance.now()-t0)/ms);
+    bgm.volume=clamp(from+(to-from)*k,0,1);
+    if(k<1) requestAnimationFrame(step);
   })();
 }
-function stopAmbient(){ ambient=false; clearTimeout(noteTimer); musicBtn.textContent='🎵'; }
-musicBtn.addEventListener('click',()=>ambient?stopAmbient():startAmbient());
+function startAmbient(){
+  AC();                                   /* buka audio context buat efek suara */
+  if(!bgm.src){ musicBtn.style.display='none'; return; }
+  bgmWanted=true;
+  if(ambient||filmOn) return;
+  ambient=true; musicBtn.textContent='🔊'; musicBtn.classList.add('playing');
+  bgm.play().then(()=>fadeBgm(.42,1400)).catch(()=>{ ambient=false; musicBtn.textContent='🎵'; musicBtn.classList.remove('playing'); });
+}
+function stopAmbient(){
+  ambient=false; musicBtn.textContent='🎵'; musicBtn.classList.remove('playing');
+  fadeBgm(0,500); setTimeout(()=>{ if(!ambient) bgm.pause(); },520);
+}
+musicBtn.addEventListener('click',()=>{
+  if(ambient){ bgmWanted=false; stopAmbient(); } else startAmbient();
+});
 function click(){
   if(!AC()) return;
   const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime;

@@ -272,7 +272,8 @@ h1,h2,h3{margin:0;line-height:1.15}
 /* ===================== MEMORY CINEMA ===================== */
 #sCinema{justify-content:flex-start;padding:0 0 70px;background:radial-gradient(900px 600px at 80% 0,rgba(90,40,120,.5),rgba(0,0,0,0) 60%),#070d18}
 .flixtop{width:100%;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--hud) + 4px) clamp(16px,4vw,46px) 12px}
-.wordmark{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,5vw,32px);color:var(--red);letter-spacing:4px;text-shadow:0 0 24px rgba(255,51,85,.6)}
+.wordmark{font-family:'Bebas Neue',sans-serif;font-size:clamp(15px,3.6vw,24px);color:#e6f1fa;letter-spacing:3px;line-height:1.05;text-align:left}
+.wordmark b{color:var(--red);font-weight:400;text-shadow:0 0 24px rgba(255,51,85,.65)}
 .wordmark small{display:block;font-family:'Press Start 2P',monospace;font-size:6.5px;letter-spacing:2px;color:#7fa3bd;margin-top:2px}
 .profile{display:flex;gap:9px;align-items:center;font-family:'Press Start 2P',monospace;font-size:7.5px;color:#7fb6dd}
 .ava{width:38px;height:38px;object-fit:contain;border-radius:8px;background:rgba(31,108,171,.35);border:2px solid var(--line);padding:2px}
@@ -417,8 +418,10 @@ h1,h2,h3{margin:0;line-height:1.15}
 /* ===================== INTRO, TOAST, MUSIK ===================== */
 #intro{position:fixed;inset:0;background:#000;z-index:500;display:none;place-items:center}
 #intro.on{display:grid}
-.introL{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,18vw,160px);color:var(--red);letter-spacing:10px;opacity:0;
-  text-shadow:0 0 70px rgba(255,51,85,.8);animation:introA 2.4s ease forwards}
+.introL{text-align:center;opacity:0;animation:introA 2.4s ease forwards}
+.introL .il1,.introL .il2{display:block;font-family:'Bebas Neue',sans-serif;line-height:.98}
+.introL .il1{font-size:clamp(22px,7vw,56px);letter-spacing:8px;color:#fff;opacity:.85}
+.introL .il2{font-size:clamp(40px,13vw,124px);letter-spacing:6px;color:var(--red);text-shadow:0 0 70px rgba(255,51,85,.85)}
 @keyframes introA{0%{opacity:0;transform:scale(2.6);filter:blur(22px)}28%{opacity:1;transform:scale(1);filter:blur(0)}
   72%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.25);filter:blur(10px)}}
 #toast{position:fixed;left:50%;top:calc(var(--hud) + 6px);transform:translateX(-50%);z-index:420;display:flex;
@@ -434,7 +437,96 @@ h1,h2,h3{margin:0;line-height:1.15}
 #music{position:fixed;right:14px;bottom:14px;z-index:430;width:46px;height:46px;border-radius:12px;cursor:pointer;
   background:rgba(12,28,54,.92);border:2px solid var(--line);font-size:18px;display:grid;place-items:center;color:#fff}
 #music:active{transform:scale(.92)}
+#music.playing{border-color:var(--pink);box-shadow:0 0 18px rgba(255,127,174,.65);animation:musPulse 1.5s ease-in-out infinite}
+@keyframes musPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:410}
+
+/* ==========================================================================
+   KARTU FOTO "MANUSIA PUTIH" — di halaman awal setelah sandi
+   ========================================================================== */
+.putihwrap{position:relative;margin:26px auto 4px;width:min(340px,86vw);display:grid;place-items:center}
+.putih-glow{position:absolute;inset:-18% -12%;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,127,174,.42),rgba(88,226,255,.18) 55%,rgba(0,0,0,0) 78%);
+  filter:blur(14px);animation:putihGlow 4.6s ease-in-out infinite}
+@keyframes putihGlow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.1);opacity:1}}
+
+.putihcard{position:relative;z-index:1;width:100%;padding:16px 16px 18px;border-radius:20px;cursor:pointer;
+  background:linear-gradient(165deg,#fffdfa,#ffeef5 60%,#e8f6ff);
+  border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--pink),0 0 0 6px rgba(88,226,255,.55),0 22px 44px rgba(0,0,0,.6),0 0 44px rgba(255,127,174,.35);
+  transform:rotate(-2.4deg);animation:putihFloat 5.4s ease-in-out infinite;
+  transition:transform .35s cubic-bezier(.2,1.3,.3,1),box-shadow .35s}
+.putihcard:hover,.putihcard.pop{transform:rotate(0deg) scale(1.05);
+  box-shadow:0 0 0 3px var(--cyan),0 0 0 7px rgba(255,127,174,.65),0 28px 56px rgba(0,0,0,.65),0 0 60px rgba(88,226,255,.5)}
+@keyframes putihFloat{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-9px)}}
+
+.putih-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;
+  font-family:'Press Start 2P',monospace;font-size:7px;letter-spacing:1px;color:#fff;padding:7px 12px;border-radius:999px;
+  background:linear-gradient(100deg,#ff5f98,#ff8fc0);border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:3}
+.putih-frame{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:3/4;
+  border:2px solid rgba(255,127,174,.5)}
+.putih-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.putih-shine{position:absolute;top:0;left:-60%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));
+  transform:skewX(-18deg);animation:putihShine 5.4s ease-in-out infinite}
+@keyframes putihShine{0%,62%{left:-60%}88%,100%{left:125%}}
+.putih-cap{font-family:'Caveat',cursive;font-size:clamp(19px,5vw,25px);font-weight:700;color:#c93c6d;margin-top:11px;line-height:1.2}
+.putih-sub{font-size:12px;color:#5d7f98;margin-top:3px}
+.putih-deco{position:absolute;font-size:21px;animation:putihSpin 3.4s ease-in-out infinite;z-index:3;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+.putih-deco.d1{top:-16px;left:-12px}
+.putih-deco.d2{top:-12px;right:-14px;animation-delay:.6s}
+.putih-deco.d3{bottom:-14px;right:-10px;animation-delay:1.2s}
+.putih-deco.d4{bottom:-12px;left:-14px;animation-delay:1.8s}
+@keyframes putihSpin{0%,100%{transform:rotate(-14deg) scale(1)}50%{transform:rotate(14deg) scale(1.22)}}
+.putih-sk{position:absolute;right:-44px;bottom:-14px;width:84px;z-index:2;pointer-events:none;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));animation:skBob 3.2s ease-in-out infinite}
+@media(max-width:560px){ .putih-sk{right:-18px;bottom:-22px;width:68px} }
+
+/* ==========================================================================
+   LEDAKAN "I LOVE YOU" SETELAH SANDI BENAR
+   ========================================================================== */
+#loveburst{position:fixed;inset:0;z-index:520;display:none;place-items:center;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(10,22,44,.92),rgba(3,7,16,.97))}
+#loveburst.on{display:grid}
+.lb-in{text-align:center;position:relative}
+.lb-row{display:flex;gap:clamp(8px,2.4vw,22px);justify-content:center;flex-wrap:wrap}
+.lb-w{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,15vw,150px);line-height:.9;letter-spacing:3px;
+  color:#fff;opacity:0;transform:scale(2.4) rotate(-8deg);
+  background:linear-gradient(180deg,#fff,#ffd4e5 45%,#ff7fae);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(255,127,174,.85));
+  animation:lbPop .62s cubic-bezier(.2,1.6,.35,1) forwards}
+@keyframes lbPop{0%{opacity:0;transform:scale(2.6) rotate(-10deg);filter:blur(16px) drop-shadow(0 0 0 rgba(255,127,174,0))}
+  60%{opacity:1;transform:scale(.92) rotate(2deg);filter:blur(0) drop-shadow(0 0 30px rgba(255,127,174,.9))}
+  100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0) drop-shadow(0 0 26px rgba(255,127,174,.8))}}
+.lb-w.beat{animation:lbBeat 1.05s ease-in-out infinite}
+@keyframes lbBeat{0%,100%{transform:scale(1)}18%{transform:scale(1.11)}36%{transform:scale(.98)}54%{transform:scale(1.06)}}
+.lb-sub{margin-top:14px;font-family:'Press Start 2P',monospace;font-size:clamp(9px,2.8vw,15px);color:var(--cyan);
+  letter-spacing:2px;opacity:0;text-shadow:0 0 18px rgba(88,226,255,.8);animation:lbSub .7s 1.5s ease forwards}
+@keyframes lbSub{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lb-hearts{position:absolute;inset:-60% -40%;pointer-events:none}
+.lb-hearts span{position:absolute;font-size:clamp(18px,5vw,38px);opacity:0;animation:lbFly 1.9s ease-out forwards}
+@keyframes lbFly{0%{opacity:0;transform:translate(0,0) scale(.3)}
+  22%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(var(--rr))}}
+
+/* ==========================================================================
+   KATA-KATA CINTA MELAYANG DI SELURUH WEBSITE
+   ========================================================================== */
+#lovelayer{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.lovefloat{position:absolute;white-space:nowrap;font-family:'Press Start 2P',monospace;
+  font-weight:400;opacity:0;will-change:transform,opacity;
+  animation:loveUp linear infinite}
+@keyframes loveUp{
+  0%{opacity:0;transform:translateY(0) scale(.85) rotate(var(--rot))}
+  12%{opacity:var(--op)}
+  82%{opacity:var(--op)}
+  100%{opacity:0;transform:translateY(calc(-100vh - 140px)) scale(1.12) rotate(calc(var(--rot) * -1))}}
+.lovepop{position:fixed;z-index:415;pointer-events:none;font-family:'Caveat',cursive;font-weight:700;
+  font-size:clamp(20px,5vw,30px);color:#ff8fbc;text-shadow:0 0 16px rgba(255,127,174,.8);
+  animation:lovePop 1.5s ease-out forwards}
+@keyframes lovePop{0%{opacity:0;transform:translate(-50%,0) scale(.6)}
+  22%{opacity:1;transform:translate(-50%,-14px) scale(1.08)}
+  100%{opacity:0;transform:translate(-50%,-80px) scale(1)}}
 
 @media(max-width:620px){
   :root{--hud:54px}

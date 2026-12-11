@@ -14,10 +14,16 @@ const PASSCODE    = "2606";
 const ANNIVERSARY = "2025-06-26T00:00:00";   /* TAHUN-BULAN-TANGGAL */
 
 /* ---------------------------------------------------------------------------
-   2. LAGU — sudah terpasang: lagu/keepyousafe.mp3 (4 menit 21 detik)
+   2. LAGU
+      a) SONG_FILE  = lagu buat FILM (Memory Cinema)
+      b) BACKSOUND  = lagu latar website, yang nyala lewat tombol 🎵 pojok kanan
+      Dua-duanya udah terpasang di folder lagu/.
    --------------------------------------------------------------------------- */
-const SONG_FILE  = "lagu/keepyousafe.mp3";
-const SONG_TITLE = "Keep You Safe — Yahya";
+const SONG_FILE  = "lagu/hannahmontana.mp3";
+const SONG_TITLE = "Hannah Montana — Rex Orange County";
+
+const BACKSOUND_FILE  = "lagu/hongkong.mp3";
+const BACKSOUND_TITLE = "Hong Kong — The Weeknd";
 
 /* ---------------------------------------------------------------------------
    3. FOTO FILM — 26 foto, urut ak1 sampai ak26.
@@ -57,11 +63,8 @@ const MEMORIES = [
 
 /* ---------------------------------------------------------------------------
    4. WAKTU GANTI FOTO (detik, dihitung dari awal lagu)
-   Kosongkan [] = dibagi rata otomatis mengikuti panjang lagu
-   (4:21 dibagi 25 foto = sekitar 10 detik per foto).
-   Mau atur sendiri biar pas ketukan? Isi 25 angka (detik), contoh:
-   const SLIDE_TIMES = [0,10,20,30,40,50,60,70,80,90,100,110,120,
-                        130,140,150,160,170,180,190,200,210,220,230,245];
+   Kosongkan [] = dibagi rata otomatis mengikuti panjang lagunya.
+   Mau atur sendiri biar pas ketukan? Isi 26 angka (detik), urut dari kecil.
    --------------------------------------------------------------------------- */
 const SLIDE_TIMES = [];
 const OUTRO_S     = 8;     /* sisa detik di akhir lagu buat foto terakhir */
@@ -107,19 +110,19 @@ const CORRECT_MSG = "ACCESS GRANTED 💘 Ohana terdeteksi.";
    7. ACHIEVEMENTS — alasan aku sayang kamu. Pakai <b>kata</b> buat menebalkan.
    --------------------------------------------------------------------------- */
 const REASONS = [
-  "Kamu ketawa duluan sebelum lelucon kamu selesai, dan itu suara terbaik sedunia.",
-  "Kamu chat aku tiap lihat hal kecil yang konyol, kayak pendapatku penting banget.",
-  "Kamu jadi <b>berisik</b> kalau lagi excited, dan kamu nggak sadar itu lucu banget.",
-  "Kamu maafin aku lebih cepat dari yang aku pantas dapatkan. Tiap kali.",
-  "Kamu inget hal-hal tentang aku yang aku sendiri lupa pernah bilang.",
-  "Kalau kamu ngantuk suaramu jadi pelan, dan aku mau ngelakuin apa aja kalau diminta pakai suara itu.",
-  "Kamu keras kepala, dan aku suka berdebat sama orang yang biasanya benar.",
-  "Kamu bikin hari biasa jadi hari yang pengen diinget.",
-  "Di dekat kamu, otakku akhirnya diem.",
-  "Bahkan waktu lagi marah, kamu masih nanya aku udah makan apa belum.",
-  "Kamu ngebiarin aku jadi versi paling bodoh dari diriku, dan kamu tetap milih aku.",
-  "Kamu itu <b>ohana</b> aku. Dan ohana artinya nggak ada yang ditinggalin.",
-  "Dari semua orang di dunia, aku terus milih kamu. Sengaja. Tiap hari."
+  "Canana adalah <b>manusia putih</b> teryucu yang paling manis sedunia. 🤍",
+  "Canana selalu kangen sama Cununus tiap hari, dan yapping ke Cununus <b>24/7</b>. 🗣️",
+  "Canana selalu excited ke Cununus, <b>24/7</b>, nggak ada jeda. ✨",
+  "Canana selalu sayang, ngerawat, dan perhatian ke Cununus, <b>24/7</b>. 💗",
+  "Canana orangnya baik hati, dan senyumnya manis kayak <b>gulali</b>. 🍬",
+  "Canana nggak suka marah-marah, dan nggak suka ngambekan. 😌",
+  "Canana jadi manusia <b>teryucu sedunia</b> kalau lagi minta sesuatu ke Cununus. 🥺",
+  "Canana itu satu-satunya orang yang bikin Cununus betah pulang, walaupun cuma lewat chat. 🏠",
+  "Canana ngasih tenaga ke Cununus buat kerja. Tiap capek, inget kamu, terus lanjut lagi. ⚡",
+  "Canana nggak pernah bosen nanyain Cununus udah makan apa belum. Itu <b>cinta</b>, bukan basa-basi. 🍜",
+  "Canana itu <b>ohana</b> Cununus. Dan ohana artinya nggak ada yang ditinggalin. 👽",
+  "Dari semua orang di dunia, Cununus tetep milih Canana. Sengaja. Tiap hari. 💙",
+  "Canana, kamu bukan pilihan terbaik Cununus. Kamu satu-satunya. 💍"
 ];
 
 /* ---------------------------------------------------------------------------
@@ -143,13 +146,29 @@ const TEASES = [
 const YES_TITLE = "I KNEW YOU WOULD FORGIVE ME";
 
 const NOTE = [
-  "Canana,",
-  "Aku tahu aku kadang kebanyakan. Lambat ngerti, payah milih kata, dan jago bikin kamu nunggu lebih lama dari yang seharusnya.",
-  "Jujur aku mirip Experiment 626: berisik, berantakan, salah rakitan, tapi entah kenapa masih cukup beruntung buat dipilih kamu.",
-  "Dari semua hal yang aku nggak yakin di hidupku, cuma satu yang aku yakin: aku mau tetap di sebelah kamu.",
-  "Bukan cuma di hari yang seru. Juga di hari capek, hari berantakan, dan hari waktu kamu kesel sama aku dan males ngomong.",
-  "Makasih udah sayang sama aku selama ini. Makasih udah marah sama aku, karena itu artinya kamu masih peduli.",
-  "Mulai hari ini aku belajar dengerin dulu, baru jawab. Aku janji. 💙"
+  "Sayang, 💌",
+
+  "Maafin aku yang kurang ngerti kamu, dan kurang bisa nyediain waktu buat kamu.",
+
+  "Jujur, dari lubuk hatiku yang paling dalam, aku nggak pengen kita terus-terusan berantem. Beberapa hari ini aku ngerenungin diriku sendiri — aku yang dulu, pas awal pacaran sama kamu. Yang sabar, yang sayang banget, yang mau ngertiin kamu.",
+
+  "Tapi balik jadi aku yang awal itu bukan jalan keluar terbaik. Kenapa? Karena waktu awal aku belum tau burukmu, belum tau egomu, belum tau segalanya tentang kamu — suka dukamu, kebiasaanmu, cara kamu mandang sesuatu. Begitu juga sebaliknya, pandangan kamu ke aku waktu awal ketemu sama sekarang itu beda. 🤍",
+
+  "Yang bisa kita lakuin cuma satu: terus beradaptasi di setiap keadaan, dan nyoba jadi lebih baik. Bukan balik ke versi lama, tapi tumbuh jadi versi yang lebih ngerti.",
+
+  "Makanya aku mohon, ayo kita udahan berantemnya. Aku nggak bisa hidup tanpa kamu. Aku kangen kamu tiap hari. Aku pengen rasanya kerja dengan kamu ada di sampingku, bisa meluk kamu buat ngilangin capekku. 🫂",
+
+  "Aku minta maaf atas semua salahku — dari perkataanku, sampai tindakanku ke kamu. Harusnya aku lebih bisa ngertiin kamu pas kamu lagi sakit dan lagi masa pemulihan. Aku cuma lagi capek tiap hari, tapi bukan berarti aku stres dan ngerasa kepaksa kerja buat kamu.",
+
+  "Justru sebaliknya. Karena ada kamu, motivasi di diriku itu nyala. Aku jadi pengen disiplin, pengen rajin, demi kamu dan keluarga kecil kita nanti. Aku cuma pengen ngasih yang terbaik. Aku pengen all out di semua hal yang bisa aku kerjain, biar bisa bikin kamu bahagia dan bisa memenuhi semua keinginanmu. 💪",
+
+  "Maafin kalau dalam prosesnya, unek-unekku, rasa capekku, dan stresku kebawa ke kata-kata dan sikapku. Egoku bikin kamu nggak nyaman dan bikin kamu sedih. Itu bukan salahmu. Itu salahku.",
+
+  "Jadi sekali lagi: aku minta maaf, dan aku minta perseteruan ini berakhir. Karena yang aku mau cuma bahagia bareng kamu. Dari semua rencana hidupku, kamu satu-satunya yang nggak bisa aku ganti. 💗",
+
+  "I love you in every universe, my love. ❤️💘💞💓💗",
+
+  "Pulang ya, Canana. Aku di sini, nungguin kamu. 🤍"
 ];
 
 /* ---------------------------------------------------------------------------
@@ -159,7 +178,8 @@ const CLOSER_TITLE = "SATU JANJI KECIL 💙";
 const CLOSER = [
   "Ini kecil. Tapi yang aku maksud di baliknya nggak kecil.",
   "Kamu ohana aku, Canana. Nobody gets left behind, nobody gets forgotten.",
-  "Aku sayang kamu. Masih. Lebih. Selalu."
+  "Aku sayang kamu. Masih. Lebih. Selalu.",
+  "I love you 1 billion, manusia putihku. 🤍"
 ];
 const CLOSER_SIGN = "— dari aku, yang lagi minta maaf";
 const SIGNATURE   = "— Cununus 💙";
@@ -168,12 +188,12 @@ const SIGNATURE   = "— Cununus 💙";
    11. TEKS-TEKS LAIN
    --------------------------------------------------------------------------- */
 const TEKS = {
-  lockBadge  : "🔒 LOCKED",
-  lockTitle  : "ENTER CODE",
-  lockSub    : "4 angka. Tanggal waktu kamu bilang <b>iya</b> ke aku.<br>(hari + bulan, didempetin)",
-  lockStart  : "Ayo, aku tungguin. Aku sabar kok. 😌",
-  hint4      : "PSST — HARI DAN BULAN, DIDEMPETIN",
-  hint7      : "YAUDAH: MULAI 2, AKHIRAN 6 🙄",
+  lockBadge  : "🔒 KEKUNCI",
+  lockTitle  : "MASUKIN KODE",
+  lockSub    : "4 angka. Tanggal waktu kamu bilang <b>iya</b> ke aku.<br>(hari + bulan, didempetin aja)",
+  lockStart  : "Ayo, aku tungguin. Santai, aku sabar kok. 😌",
+  hint4      : "PSST — HARI SAMA BULAN, DIDEMPETIN",
+  hint7      : "YAUDAH DEH: MULAI 2, AKHIRAN 6 🙄",
 
   hubBadge   : "💘 ACCESS GRANTED",
   hubTitle   : "PLAYER: CANANA",
@@ -181,27 +201,45 @@ const TEKS = {
   sinceWord  : "jam kamu mencintaiku",
   xpName     : "LOVE LEVEL",
 
+  /* kartu foto manusia putih di halaman awal */
+  putihTag   : "★ MANUSIA PUTIH ★",
+  putihCap   : "manusia putih teryucu sedunia",
+  putihSub   : "ini dia orangnya. iya, kamu. 🤍",
+
   heroTitle  : "US, THE MOVIE",
-  heroDesc   : "Satu film pendek, 25 adegan, satu lagu. Isinya foto-foto yang aku pilih sendiri. Pakai headset ya, biar kerasa.",
+  heroDesc   : "Satu film pendek, 26 adegan, satu lagu. Isinya foto-foto yang aku pilih sendiri buat kamu. Pakai headset ya, biar lebih kerasa.",
   row1       : "ADEGAN DARI FILM KITA",
 
   reasonTitle: "ACHIEVEMENTS",
-  reasonSub  : "Buka satu-satu. Nggak cepet selesai, siap-siap aja.",
+  reasonSub  : "Buka satu-satu ya. Nggak bakal cepet selesai, siap-siap aja.",
 
   envTitle   : "BUAT KAMU, CANANA",
-  envSub     : "Aku nulis ini waktu kamu lagi nggak mau ngomong sama aku.<br>Buka ya. Please.",
+  envSub     : "Aku nulis ini pas kamu lagi nggak mau ngomong sama aku.<br>Dibuka ya. Please. 🥺",
   bdCap      : "mereka aja baikan, masa kita enggak 🥺",
 
-  bossName   : "FINAL BOSS — THE QUESTION",
+  bossName   : "FINAL BOSS — PERTANYAANNYA",
   askText    : "Kamu mau maafin aku, <em>Canana</em>?",
-  askSub     : "Santai aja. Dua tombolnya ada di kotak bawah ini, nggak ada yang hilang.<br>(cuma yang satu lari-larian di dalam kotak)",
+  askSub     : "Santai, dua tombolnya ada di kotak bawah ini, nggak ada yang ilang.<br>(cuma yang satu emang lari-larian di dalem kotak 😚)",
   yesLabel   : "YES, AKU MAAFIN 💗",
   noLabel    : "NO",
 
-  winChip    : "🏆 TRUE ENDING UNLOCKED"
+  winChip    : "🏆 TRUE ENDING KEBUKA"
 };
 
 /* ---------------------------------------------------------------------------
-   12. EMOJI YANG MELAYANG DI LATAR
+   12. KATA-KATA CINTA YANG MELAYANG DI SELURUH WEBSITE
+   --------------------------------------------------------------------------- */
+const LOVE_WORDS = [
+  "I LOVE YOU","I MISS YOU","I LOVE YOU 1 BILLION","KANGEN KAMU",
+  "SAYANG KAMU","I LOVE YOU 1 BILLION","MANUSIA PUTIHKU","MY LOVE",
+  "I MISS YOU SO MUCH","CANANA ❤ CUNUNUS","PULANG YUK","I LOVE YOU"
+];
+
+/* kata-kata gede yang meledak tepat setelah sandi bener */
+const LOVE_BURST = ["I","LOVE","YOU"];
+const LOVE_BURST_SUB = "1 BILLION, CANANA 💗";
+
+/* ---------------------------------------------------------------------------
+   13. EMOJI YANG MELAYANG DI LATAR
    --------------------------------------------------------------------------- */
 const BG_ICONS = ["💙","🌺","🌴","🍍","🥥","⭐","🌊","🫧","👽","🎮","💗"];

@@ -49,6 +49,23 @@
   <h1 class="arcade-ttl big" id="hubTitle"></h1>
   <p class="sub" id="hubSub"></p>
 
+  <!-- kartu foto manusia putih -->
+  <div class="putihwrap">
+    <div class="putih-glow"></div>
+    <div class="putihcard" id="putihCard">
+      <div class="putih-tag" id="putihTag"></div>
+      <div class="putih-frame">
+        <img src="foto/manusiaputih.jpg" alt="Canana">
+        <div class="putih-shine"></div>
+      </div>
+      <div class="putih-cap" id="putihCap"></div>
+      <div class="putih-sub" id="putihSub"></div>
+      <span class="putih-deco d1">🤍</span><span class="putih-deco d2">✨</span>
+      <span class="putih-deco d3">💗</span><span class="putih-deco d4">⭐</span>
+    </div>
+    <img class="putih-sk" src="aset/stitch-shy.png" alt="">
+  </div>
+
   <div class="statbar">
     <div class="counter" id="counter"></div>
     <div class="xpwrap"><div class="xplabel"><span id="xpName"></span><span id="xpVal"></span></div>
@@ -86,7 +103,7 @@
 <!-- ======================= 3. MEMORY CINEMA ======================= -->
 <section class="screen" id="sCinema">
   <div class="flixtop">
-    <div class="wordmark">CANANA<small>EXPERIMENT 626 ORIGINALS</small></div>
+    <div class="wordmark">SHORT MOVIE <b>FOR CANANA</b><small>EXPERIMENT 626 ORIGINALS</small></div>
     <div class="profile"><span>PLAYER</span><img class="ava" src="aset/stitch-sit.png" alt=""></div>
   </div>
   <div class="hero">
@@ -188,12 +205,30 @@
 </section>
 
 <!-- ======================= OVERLAY ======================= -->
-<div id="intro"><div class="introL">C</div></div>
+<div id="intro">
+  <div class="introL">
+    <span class="il1">SHORT MOVIE</span>
+    <span class="il2">FOR CANANA</span>
+  </div>
+</div>
+
+<!-- ledakan I LOVE YOU setelah sandi benar -->
+<div id="loveburst">
+  <div class="lb-in">
+    <div class="lb-row" id="lbRow"></div>
+    <div class="lb-sub" id="lbSub"></div>
+    <div class="lb-hearts" id="lbHearts"></div>
+  </div>
+</div>
+
+<!-- kata-kata cinta yang melayang di seluruh halaman -->
+<div id="lovelayer"></div>
 <div id="roamer"><img src="aset/stitch-walk.png" alt=""></div>
 <div id="toast"></div>
 <button id="music" title="Musik">🎵</button>
 <canvas id="conf"></canvas>
 <audio id="song" preload="auto"></audio>
+<audio id="bgm" loop preload="none"></audio>
 <div id="player"></div>
 
 <script src="js/config.js"></script>

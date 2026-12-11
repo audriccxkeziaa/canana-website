@@ -1,11 +1,7 @@
-SUDAH TERISI: 25 foto (ak1.jpg sampai ak25.jpg), urut 1-25.
+SUDAH TERISI: 26 foto (ak1.jpg sampai ak26.jpg), urut 1-26.
+Plus manusiaputih.jpg = foto yang dipajang di halaman awal setelah sandi.
 
-Foto ini versi hasil perkecil untuk web (sisi terpanjang 1920px, kualitas 82)
-supaya cepat dibuka di HP. File aslinya tetap utuh di folder induk
-(.claude/projects/C--Users-Gigabyte/memory/ak1.jpeg dst).
-
-Mau menukar urutan atau mengganti judul/caption tiap foto?
-Buka js/config.js bagian MEMORIES.
-
-Mau menambah foto? Taruh di sini (misal ak26.jpg), lalu tambahkan satu baris
-di MEMORIES. Jumlahnya bebas, waktu ganti foto otomatis menyesuaikan lagu.
+Mau ganti/nambah foto?
+1. Simpan fotonya di folder ini.
+2. Buka js/config.js bagian 3, tambahin barisnya.
+Durasi ganti antar foto otomatis nyesuain panjang lagunya.
